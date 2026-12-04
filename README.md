@@ -1,296 +1,326 @@
 # Awesome Mathematical Solvers
 
-**简体中文** · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-按问题类型整理的开源数学优化与数值计算目录。首版包含 **166 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **178 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
-## 目录
+## Contents
 
-- [线性规划与混合整数规划（LP / MIP）](#lp-mip)
-- [约束规划、排程与车辆路径](#cp-routing)
-- [SAT、MaxSAT 与 SMT](#sat-smt)
-- [凸优化、二次规划与锥规划（QP / SOCP / SDP）](#convex)
-- [非线性优化、最小二乘与无导数优化](#nonlinear)
-- [全局优化与混合整数非线性规划（MINLP）](#global-minlp)
-- [多目标、元启发式与贝叶斯优化](#metaheuristics)
-- [数值线性代数、稀疏线性系统与特征值](#linear-algebra)
-- [微分方程、有限元与多物理场](#differential-equations)
-- [求根、FFT 与高精度数值计算](#roots-transforms)
-- [专用优化：图、随机规划、电力与金融](#domain-specific)
-- [建模接口、求解器绑定与可微优化](#modeling)
+- [Linear and Mixed-Integer Programming (LP / MIP)](#lp-mip)
+- [Constraint Programming, Scheduling, and Vehicle Routing](#cp-routing)
+- [SAT, MaxSAT, and SMT](#sat-smt)
+- [Convex, Quadratic, and Conic Optimization (QP / SOCP / SDP)](#convex)
+- [Nonlinear, Least-Squares, and Derivative-Free Optimization](#nonlinear)
+- [Global Optimization and Mixed-Integer Nonlinear Programming (MINLP)](#global-minlp)
+- [Multiobjective, Metaheuristic, and Bayesian Optimization](#metaheuristics)
+- [Numerical Linear Algebra, Sparse Systems, and Eigenproblems](#linear-algebra)
+- [Differential Equations, Finite Elements, and Multiphysics](#differential-equations)
+- [Root Finding, FFTs, and High-Precision Numerics](#roots-transforms)
+- [Specialized Optimization: Graphs, Stochastic Programming, Power, and Finance](#domain-specific)
+- [Modeling Interfaces, Solver Bindings, and Differentiable Optimization](#modeling)
 - [AI-generated-solver](#ai-generated-solver)
-- [基准与验证](#benchmarks)
-- [收录与维护](#scope)
+  - [Coding-agent-assisted solver development](#coding-agent-assisted)
+- [Benchmarks and Verification](#benchmarks)
+- [Scope and Maintenance](#scope)
 
-## 快速选择
+## Where to start
 
-| 问题 | 可以先看 |
+| Problem | Tools to try first |
 | --- | --- |
-| 线性 / 混合整数规划 | HiGHS、SCIP；需要分解和列生成时看 GCG |
-| 整数排程、逻辑与可选任务 | OR-Tools CP-SAT、Chuffed；布尔或位向量问题另看 Kissat、Z3 |
-| 凸 QP / 锥规划 / 半定规划 | OSQP、Clarabel、Hypatia、SDPA |
-| 连续约束 NLP / 非线性最小二乘 | Ipopt、MadNLP / Ceres Solver |
-| 非凸 MINLP、需要探索全局界 | SCIP、Couenne、Alpine；先核实结构、终止状态和后端能力 |
-| 稀疏线性系统 / 特征值 | SuiteSparse、Ginkgo / SLEPc |
-| 并行 PDE、时间积分 | MFEM、deal.II、PETSc / SUNDIALS |
-| AI 生成算法与复现 | FunSearch 的装箱算法、AlphaEvolve 发布工件、OpenEvolve 的圆堆积程序 |
+| Linear or mixed-integer programming | HiGHS or SCIP; for decomposition and column generation, see GCG |
+| Integer scheduling, logic, and optional tasks | OR-Tools CP-SAT or Chuffed; for Boolean or bit-vector problems, see Kissat or Z3 |
+| Convex QP, conic optimization, or SDP | OSQP, Clarabel, Hypatia, or SDPA |
+| Continuous constrained NLP or nonlinear least squares | Ipopt or MadNLP for NLP; Ceres Solver for nonlinear least squares |
+| Nonconvex MINLP where global bounds matter | SCIP, Couenne, or Alpine; check the formulation, termination status, and backend capabilities |
+| Sparse linear systems or eigenproblems | SuiteSparse or Ginkgo for linear systems; SLEPc for eigenproblems |
+| Parallel PDEs or time integration | MFEM, deal.II, or PETSc for spatial problems; SUNDIALS for time integration |
+| AI-generated algorithms and reproduction | FunSearch bin packing, AlphaEvolve research artifacts, or OpenEvolve circle packing |
 
 <a name="lp-mip"></a>
-## 线性规划与混合整数规划（LP / MIP）
+## Linear and Mixed-Integer Programming (LP / MIP)
 
-- [CBC](https://github.com/coin-or/Cbc)：COIN-OR 的分支切割 MILP 求解器，常与 CLP 配合。
-- [CLP](https://github.com/coin-or/Clp)：COIN-OR 的连续线性规划求解器，支持单纯形等算法。
-- [DIP](https://github.com/coin-or/Dip)：COIN-OR 的分解型整数规划框架，可实验列生成和分支定价策略。
-- [GCG](https://github.com/scipopt/gcg)：基于 SCIP 的通用分解和列生成框架，支持求解结构化 MIP。
-- [GLPK](https://www.gnu.org/software/glpk/)：GNU 的 LP/MIP 工具包，含单纯形、内点与分支切割。
-- [HiGHS](https://github.com/ERGO-Code/HiGHS)：稀疏 LP、MILP 与连续凸 QP；适合需要同一个求解器覆盖这些模型的项目。
-- [lp_solve](https://lpsolve.sourceforge.net/5.5/)：经典 LP 和整数规划求解器，提供 C API 与命令行。
-- [PaPILO](https://github.com/scipopt/papilo)：并行整数规划预处理器，帮助缩减 MIP；不是独立求解后端。
-- [SCIP](https://github.com/scipopt/scip)：可扩展的约束整数规划框架，支持 MIP 与混合整数非线性规划。
-- [SoPlex](https://github.com/scipopt/soplex)：修正单纯形 LP 求解器，支持有理数精确求解。
-- [Symphony](https://github.com/coin-or/SYMPHONY)：COIN-OR 的可扩展 MILP 分支切割框架。
-- [Tulip.jl](https://github.com/ds4dm/Tulip.jl)：纯 Julia 的 LP 内点求解器，可使用不同数值精度。
+- [CBC](https://github.com/coin-or/Cbc): COIN-OR branch-and-cut solver for MILP, commonly paired with CLP.
+- [CLP](https://github.com/coin-or/Clp): COIN-OR continuous linear programming solver with simplex and other algorithms.
+- [DIP](https://github.com/coin-or/Dip): COIN-OR framework for decomposition-based integer programming, including experiments in column generation and branch-and-price.
+- [GCG](https://github.com/scipopt/gcg): General-purpose decomposition and column-generation framework built on SCIP for structured MIPs.
+- [GLPK](https://www.gnu.org/software/glpk/): GNU LP and MIP toolkit with simplex, interior-point, and branch-and-cut methods.
+- [HiGHS](https://github.com/ERGO-Code/HiGHS): Solver for sparse LPs, MILPs, and continuous convex QPs.
+- [lp_solve](https://lpsolve.sourceforge.net/5.5/): Classic LP and integer programming solver with a C API and a command-line interface.
+- [PaPILO](https://github.com/scipopt/papilo): Parallel presolver for reducing MIPs; not a standalone solver backend.
+- [SCIP](https://github.com/scipopt/scip): Extensible constraint integer programming framework for MIP and mixed-integer nonlinear programming.
+- [SoPlex](https://github.com/scipopt/soplex): Revised simplex LP solver with support for exact rational arithmetic.
+- [Symphony](https://github.com/coin-or/SYMPHONY): Extensible COIN-OR branch-and-cut framework for MILP.
+- [Tulip.jl](https://github.com/ds4dm/Tulip.jl): Pure Julia interior-point LP solver that supports multiple numerical precisions.
 
 <a name="cp-routing"></a>
-## 约束规划、排程与车辆路径
+## Constraint Programming, Scheduling, and Vehicle Routing
 
-- [Choco Solver](https://github.com/chocoteam/choco-solver)：Java 约束规划引擎，包含传播器、搜索策略和全局约束。
-- [Chuffed](https://github.com/chuffed/chuffed)：使用懒惰子句生成的约束规划求解器，可通过 FlatZinc 调用。
-- [Gecode](https://github.com/Gecode/gecode)：C++ 约束规划工具包与求解引擎，支持自定义搜索策略。
-- [JaCoP](https://github.com/radsz/jacop)：Java 有限域约束规划求解器。
-- [OR-Tools](https://github.com/google/or-tools)：包含 CP-SAT、车辆路径和图算法。CP-SAT 适合整数约束与离散排程。
-- [PyVRP](https://github.com/PyVRP/PyVRP)：面向车辆路径问题的启发式求解器，支持容量、时间窗等约束。
-- [Timefold Solver](https://github.com/TimefoldAI/timefold-solver)：Java/Kotlin 排程与规划引擎，使用约束评分与搜索。
-- [VROOM](https://github.com/VROOM-Project/vroom)：车辆路径启发式库，支持时间窗、取送货和异构车辆等场景。
+- [Choco Solver](https://github.com/chocoteam/choco-solver): Java constraint programming engine with propagators, search strategies, and global constraints.
+- [Chuffed](https://github.com/chuffed/chuffed): Constraint solver based on lazy clause generation, callable through FlatZinc.
+- [Gecode](https://github.com/Gecode/gecode): C++ constraint programming toolkit and solver with customizable search.
+- [JaCoP](https://github.com/radsz/jacop): Java solver for finite-domain constraint programming.
+- [OR-Tools](https://github.com/google/or-tools): Suite with CP-SAT, vehicle routing, and graph algorithms. CP-SAT suits integer constraints and discrete scheduling.
+- [PyVRP](https://github.com/PyVRP/PyVRP): Heuristic vehicle routing solver with support for capacity constraints and time windows.
+- [Timefold Solver](https://github.com/TimefoldAI/timefold-solver): Java and Kotlin planning and scheduling engine that uses constraint scoring and search.
+- [VROOM](https://github.com/VROOM-Project/vroom): Vehicle routing heuristics for time windows, pickups and deliveries, and heterogeneous fleets.
 
 <a name="sat-smt"></a>
-## SAT、MaxSAT 与 SMT
+## SAT, MaxSAT, and SMT
 
-- [Bitwuzla](https://github.com/bitwuzla/bitwuzla)：针对位向量、浮点数、数组和未解释函数的 SMT 求解器。
-- [CaDiCaL](https://github.com/arminbiere/cadical)：带有可调用接口的 CDCL SAT 求解器。
-- [CryptoMiniSat](https://github.com/msoos/cryptominisat)：支持 XOR 等扩展的 SAT 求解器。
-- [cvc5](https://github.com/cvc5/cvc5)：通用 SMT 求解器，支持多种理论、证明与模型生成。
-- [Kissat](https://github.com/arminbiere/kissat)：高性能布尔可满足性求解器。
-- [MiniSat](https://github.com/niklasso/minisat)：小型 CDCL SAT 求解器，常作为算法研究参考。
-- [Open-WBO](https://github.com/sat-group/open-wbo)：MaxSAT 求解器，支持加权和部分 MaxSAT。
-- [Z3](https://github.com/Z3Prover/z3)：微软的 SMT 求解器，支持多种背景理论与优化扩展。
+- [Bitwuzla](https://github.com/bitwuzla/bitwuzla): SMT solver for bit-vectors, floating point, arrays, and uninterpreted functions.
+- [CaDiCaL](https://github.com/arminbiere/cadical): CDCL SAT solver with a callable interface.
+- [CryptoMiniSat](https://github.com/msoos/cryptominisat): SAT solver with extensions such as XOR constraints.
+- [cvc5](https://github.com/cvc5/cvc5): General-purpose SMT solver supporting multiple theories, proofs, and model generation.
+- [Kissat](https://github.com/arminbiere/kissat): High-performance Boolean satisfiability solver.
+- [MiniSat](https://github.com/niklasso/minisat): Compact CDCL SAT solver often used as a reference in algorithm research.
+- [Open-WBO](https://github.com/sat-group/open-wbo): MaxSAT solver supporting weighted and partial MaxSAT.
+- [Z3](https://github.com/Z3Prover/z3): Microsoft SMT solver with support for several background theories and optimization extensions.
 
 <a name="convex"></a>
-## 凸优化、二次规划与锥规划（QP / SOCP / SDP）
+## Convex, Quadratic, and Conic Optimization (QP / SOCP / SDP)
 
-- [Clarabel](https://github.com/oxfordcontrol/Clarabel.rs)：Rust 实现的内点锥规划求解器，可直接处理凸二次目标。
-- [COSMO.jl](https://github.com/oxfordcontrol/COSMO.jl)：Julia 的算子分裂锥求解器，支持凸二次目标与多种锥。
-- [CSDP](https://github.com/coin-or/Csdp)：COIN-OR 的半定规划求解器。
-- [CVXOPT](https://github.com/cvxopt/cvxopt)：Python 凸优化库，提供 LP、QP、锥规划等内置求解功能。
-- [DAQP](https://github.com/darnstrom/daqp)：适合嵌入式场景的主动集 QP 求解器。
-- [ECOS](https://github.com/embotech/ecos)：面向嵌入式应用的内点二阶锥求解器；嵌入产品前应核对许可证。
-- [HPIPM](https://github.com/giaf/hpipm)：面向高性能控制的结构化 QP 和 QCQP 内点方法实现。
-- [Hypatia.jl](https://github.com/jump-dev/Hypatia.jl)：Julia 内点锥求解器，覆盖多种非标准凸锥。
-- [OSQP](https://github.com/osqp/osqp)：基于算子分裂的凸二次规划求解器；适合重复求解结构相近的 QP。
-- [PIQP](https://github.com/PREDICT-EPFL/piqp)：稠密与稀疏凸 QP 的近端内点方法实现。
-- [ProxQP](https://github.com/Simple-Robotics/proxsuite)：支持稠密和稀疏形式的近端凸 QP 求解器。
-- [qpOASES](https://github.com/coin-or/qpOASES)：在线主动集 QP 求解器，常用于模型预测控制。
-- [SCS](https://github.com/cvxgrp/scs)：基于算子分裂的锥求解器，适合需要权衡精度与规模的凸优化问题。
-- [SDPA](https://sdpa.sourceforge.net/)：半定规划（SDP）内点求解器及其多种实现。
-- [SDPT3](https://github.com/sqlp/sdpt3)：用于 MATLAB/Octave 的半定、二阶锥与线性锥规划软件；运行环境另计。
+- [Clarabel](https://github.com/oxfordcontrol/Clarabel.rs): Rust interior-point conic solver that handles convex quadratic objectives directly.
+- [COSMO.jl](https://github.com/oxfordcontrol/COSMO.jl): Julia operator-splitting conic solver for convex quadratic objectives and several cone types.
+- [CSDP](https://github.com/coin-or/Csdp): COIN-OR semidefinite programming solver.
+- [CVXOPT](https://github.com/cvxopt/cvxopt): Python convex optimization library with built-in LP, QP, and conic solvers.
+- [DAQP](https://github.com/darnstrom/daqp): Active-set QP solver suited to embedded use.
+- [ECOS](https://github.com/embotech/ecos): Interior-point second-order cone solver for embedded applications; check the license before integrating it into a product.
+- [HPIPM](https://github.com/giaf/hpipm): High-performance interior-point methods for structured QP and QCQP problems in control.
+- [Hypatia.jl](https://github.com/jump-dev/Hypatia.jl): Julia interior-point conic solver supporting several nonstandard convex cones.
+- [OSQP](https://github.com/osqp/osqp): Operator-splitting solver for convex QPs, useful when repeatedly solving problems with a similar structure.
+- [PIQP](https://github.com/PREDICT-EPFL/piqp): Proximal interior-point solver for dense and sparse convex QPs.
+- [ProxQP](https://github.com/Simple-Robotics/proxsuite): Proximal solver for dense and sparse convex QPs.
+- [qpOASES](https://github.com/coin-or/qpOASES): Online active-set QP solver commonly used in model predictive control.
+- [SCS](https://github.com/cvxgrp/scs): Operator-splitting conic solver for convex problems where scale and solution accuracy must be balanced.
+- [SDPA](https://sdpa.sourceforge.net/): Interior-point software for semidefinite programming, with several implementations.
+- [SDPT3](https://github.com/sqlp/sdpt3): Semidefinite, second-order cone, and linear cone programming software for MATLAB or Octave.
 
 <a name="nonlinear"></a>
-## 非线性优化、最小二乘与无导数优化
+## Nonlinear, Least-Squares, and Derivative-Free Optimization
 
-- [Ceres Solver](https://github.com/ceres-solver/ceres-solver)：C++ 非线性最小二乘库，常用于束调整、标定与参数估计。
-- [dlib](https://github.com/davisking/dlib)：C++ 工具包，含 BOBYQA 等数值优化方法。
-- [Ipopt](https://github.com/coin-or/Ipopt)：面向大规模连续约束 NLP 的内点求解器，通常求局部解。
-- [MadNLP.jl](https://github.com/madsuite-org/MadNLP.jl)：Julia 的非线性规划内点求解器，可搭配不同线性代数后端。
-- [Manopt.jl](https://github.com/JuliaManifolds/Manopt.jl)：在黎曼流形上求解优化问题，例如正交矩阵约束。
-- [NLopt](https://github.com/stevengj/nlopt)：集合多种局部与全局、梯度与无导数方法的非线性优化库。
-- [NOMAD](https://github.com/bbopt/nomad)：面向黑箱、可含约束问题的网格自适应直接搜索求解器。
-- [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl)：Julia 连续数值优化库，提供无约束和部分有界优化方法。
-- [PRIMA](https://github.com/libprima/prima)：Powell 无导数优化算法的参考实现，包括 COBYLA、BOBYQA 等。
-- [Pymanopt](https://github.com/pymanopt/pymanopt)：Python 流形优化库，可结合自动微分。
-- [Uno](https://github.com/cvanaret/Uno)：用于连续非线性规划的统一算法框架，可组合松弛、全局化与子问题策略。
+- [Ceres Solver](https://github.com/ceres-solver/ceres-solver): C++ nonlinear least-squares library used for bundle adjustment, calibration, and parameter estimation.
+- [dlib](https://github.com/davisking/dlib): C++ toolkit that includes numerical optimization methods such as BOBYQA.
+- [Ipopt](https://github.com/coin-or/Ipopt): Interior-point solver for large continuous constrained NLPs; typically returns a local solution.
+- [MadNLP.jl](https://github.com/madsuite-org/MadNLP.jl): Julia interior-point NLP solver that can use different linear algebra backends.
+- [Manopt.jl](https://github.com/JuliaManifolds/Manopt.jl): Optimization on Riemannian manifolds, such as problems with orthogonal-matrix constraints.
+- [NLopt](https://github.com/stevengj/nlopt): Library of local and global nonlinear optimization methods, with and without derivatives.
+- [NOMAD](https://github.com/bbopt/nomad): Mesh adaptive direct search solver for black-box problems that may include constraints.
+- [Optim.jl](https://github.com/JuliaNLSolvers/Optim.jl): Julia library for continuous numerical optimization, including unconstrained and some bound-constrained problems.
+- [PRIMA](https://github.com/libprima/prima): Reference implementation of Powell's derivative-free methods, including COBYLA and BOBYQA.
+- [Pymanopt](https://github.com/pymanopt/pymanopt): Python manifold optimization library that can be used with automatic differentiation.
+- [Uno](https://github.com/cvanaret/Uno): Unified continuous NLP framework with interchangeable relaxation, globalization, and subproblem strategies.
 
 <a name="global-minlp"></a>
-## 全局优化与混合整数非线性规划（MINLP）
+## Global Optimization and Mixed-Integer Nonlinear Programming (MINLP)
 
-- [Alpine.jl](https://github.com/lanl-ansi/Alpine.jl)：Julia 的多项式与非凸 MINLP 全局优化，实现依赖子问题求解后端。
-- [Bonmin](https://github.com/coin-or/Bonmin)：COIN-OR 的混合整数非线性求解器；全局最优保证不能泛化到非凸模型。
-- [Couenne](https://github.com/coin-or/Couenne)：用凸松弛和空间分支定界处理非凸 MINLP。
-- [EAGO.jl](https://github.com/PSORLab/EAGO.jl)：Julia 的确定性全局优化框架，以凸松弛和分支定界为核心。
-- [IBEX](https://github.com/ibex-team/ibex-lib)：区间计算库，支持非线性约束、方程以及有界全局优化。
-- [Juniper.jl](https://github.com/lanl-ansi/Juniper.jl)：Julia 的启发式 MINLP 求解器；不应宣称提供全局最优证明。
-- [Pajarito.jl](https://github.com/jump-dev/Pajarito.jl)：用外近似思路求解混合整数凸锥规划，依赖 MIP 和锥后端。
-- [SHOT](https://github.com/coin-or/SHOT)：以支持超平面等策略求解 MINLP，尤其适合凸 MINLP；依赖后端。
+- [Alpine.jl](https://github.com/lanl-ansi/Alpine.jl): Julia global optimization solver for polynomial problems and nonconvex MINLPs; relies on subproblem solvers.
+- [Bonmin](https://github.com/coin-or/Bonmin): COIN-OR MINLP solver; global optimality guarantees do not extend to general nonconvex models.
+- [Couenne](https://github.com/coin-or/Couenne): Uses convex relaxations and spatial branch-and-bound to solve nonconvex MINLPs.
+- [EAGO.jl](https://github.com/PSORLab/EAGO.jl): Deterministic global optimization framework in Julia based on convex relaxations and branch-and-bound.
+- [IBEX](https://github.com/ibex-team/ibex-lib): Interval computation library for nonlinear constraints, equations, and bounded global optimization.
+- [Juniper.jl](https://github.com/lanl-ansi/Juniper.jl): Julia MINLP heuristic; does not provide a general certificate of global optimality.
+- [Pajarito.jl](https://github.com/jump-dev/Pajarito.jl): Outer-approximation solver for mixed-integer convex conic optimization, using MIP and conic backends.
+- [SHOT](https://github.com/coin-or/SHOT): MINLP solver using supporting hyperplanes and related strategies, particularly for convex MINLP; requires solver backends.
 
 <a name="metaheuristics"></a>
-## 多目标、元启发式与贝叶斯优化
+## Multiobjective, Metaheuristic, and Bayesian Optimization
 
-- [BoTorch](https://github.com/meta-pytorch/botorch)：基于 PyTorch 的贝叶斯优化库，适合高代价黑箱评估。
-- [CMA-ES（pycma）](https://github.com/CMA-ES/pycma)：Python 协方差矩阵自适应演化策略实现。
-- [DEAP](https://github.com/DEAP/deap)：Python 演化计算库，支持遗传算法、遗传编程和多目标方法。
-- [jMetalPy](https://github.com/jMetal/jMetalPy)：Python 多目标元启发式与实验框架。
-- [Nevergrad](https://github.com/facebookresearch/nevergrad)：无梯度黑箱优化与基准工具。
-- [Optuna](https://github.com/optuna/optuna)：面向超参数的搜索与剪枝框架，不要求解已知显式约束模型。
-- [pagmo2](https://github.com/esa/pagmo2)：C++ 并行全局和多目标优化平台，支持岛模型。
-- [pymoo](https://github.com/the-dual-space/pymoo)：Python 多目标优化框架，含 NSGA-II、NSGA-III 等算法。
+- [BoTorch](https://github.com/meta-pytorch/botorch): PyTorch-based Bayesian optimization library for expensive black-box evaluations.
+- [CMA-ES (pycma)](https://github.com/CMA-ES/pycma): Python implementation of the covariance matrix adaptation evolution strategy.
+- [DEAP](https://github.com/DEAP/deap): Python evolutionary computation library with genetic algorithms, genetic programming, and multiobjective methods.
+- [jMetalPy](https://github.com/jMetal/jMetalPy): Python framework for multiobjective metaheuristics and experiments.
+- [Nevergrad](https://github.com/facebookresearch/nevergrad): Gradient-free black-box optimization and benchmarking toolkit.
+- [Optuna](https://github.com/optuna/optuna): Hyperparameter search and pruning framework, rather than a solver for explicitly modeled constraints.
+- [pagmo2](https://github.com/esa/pagmo2): C++ platform for parallel global and multiobjective optimization, with an island model.
+- [pymoo](https://github.com/the-dual-space/pymoo): Python multiobjective optimization framework with algorithms including NSGA-II and NSGA-III.
 
 <a name="linear-algebra"></a>
-## 数值线性代数、稀疏线性系统与特征值
+## Numerical Linear Algebra, Sparse Systems, and Eigenproblems
 
-- [AMGCL](https://github.com/ddemidov/amgcl)：轻量 C++ 代数多重网格和迭代求解库。
-- [AMGX](https://github.com/NVIDIA/AMGX)：基于 GPU 的稀疏线性求解器与代数多重网格库；CUDA 依赖单独核查。
-- [ARPACK-NG](https://github.com/opencollab/arpack-ng)：用迭代方法计算大规模矩阵的部分特征值及特征向量。
-- [Eigen](https://gitlab.com/libeigen/eigen)：C++ 稠密与稀疏线性代数模板库，含线性方程组和特征值模块。
-- [Elemental](https://github.com/elemental/Elemental)：分布式内存上的稠密与稀疏直接线性代数及部分优化例程。
-- [Ginkgo](https://github.com/ginkgo-project/ginkgo)：面向 CPU/GPU 的稀疏迭代求解、预条件与线性代数库。
-- [hypre](https://github.com/hypre-space/hypre)：并行稀疏线性求解器和预条件器，含代数多重网格。
-- [Krylov.jl](https://github.com/JuliaSmoothOptimizers/Krylov.jl)：Julia 实现的 Krylov 迭代方法，覆盖线性系统和最小二乘。
-- [LAPACK](https://github.com/Reference-LAPACK/lapack)：稠密与带状线性系统、最小二乘、特征值和奇异值分解的例程。
-- [LUSOL](https://github.com/nwh/lusol)：稀疏 LU 分解，支持矩阵因子更新。
-- [MAGMA](https://github.com/icl-utk-edu/magma)：面向异构 CPU/GPU 的高性能数值线性代数库。
-- [MUMPS](https://mumps-solver.org/)：并行多波前稀疏直接求解器。
-- [OpenBLAS](https://github.com/OpenMathLib/OpenBLAS)：优化的 BLAS 实现，提供基础矩阵运算；不是独立的优化求解器。
-- [PETSc](https://github.com/petsc/petsc)：面向并行科学计算的稀疏线性、非线性及时间积分求解工具包；此链接为 GitHub 镜像。
-- [PyAMG](https://github.com/pyamg/pyamg)：Python 代数多重网格，适合构建和研究稀疏系统预条件器。
-- [ScaLAPACK](https://github.com/Reference-ScaLAPACK/scalapack)：分布式内存环境的稠密线性代数例程。
-- [SLATE](https://github.com/icl-utk-edu/slate)：面向分布式异构架构的稠密线性代数库。
-- [SLEPc](https://github.com/slepc/slepc)：基于 PETSc 的并行特征值、SVD 和相关谱问题求解库；此链接为 GitHub 镜像。
-- [SPRAL](https://github.com/ralna/spral)：包含稀疏直接法、缩放和线性代数辅助算法的库。
-- [STRUMPACK](https://github.com/pghysels/STRUMPACK)：支持结构化压缩的稀疏直接求解与预条件。
-- [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse)：稀疏直接法与矩阵算法集合，包含 CHOLMOD、UMFPACK；许可证按组件核对。
-- [SuperLU_DIST](https://github.com/xiaoyeli/superlu_dist)：分布式稀疏 LU 分解和线性系统求解。
-- [Trilinos](https://github.com/trilinos/Trilinos)：科学计算组件集合，含 Krylov、直接法、多重网格及非线性求解。
+- [AMGCL](https://github.com/ddemidov/amgcl): Lightweight C++ library for algebraic multigrid and iterative linear solvers.
+- [AMGX](https://github.com/NVIDIA/AMGX): GPU sparse linear solvers and algebraic multigrid; check CUDA dependencies separately.
+- [ARPACK-NG](https://github.com/opencollab/arpack-ng): Iterative methods for computing selected eigenvalues and eigenvectors of large matrices.
+- [Eigen](https://gitlab.com/libeigen/eigen): C++ template library for dense and sparse linear algebra, including linear and eigenvalue solvers.
+- [Elemental](https://github.com/elemental/Elemental): Distributed-memory routines for dense and sparse direct linear algebra and selected optimization problems.
+- [Ginkgo](https://github.com/ginkgo-project/ginkgo): CPU and GPU library for sparse iterative solvers, preconditioners, and linear algebra.
+- [hypre](https://github.com/hypre-space/hypre): Parallel sparse linear solvers and preconditioners, including algebraic multigrid.
+- [Krylov.jl](https://github.com/JuliaSmoothOptimizers/Krylov.jl): Julia Krylov methods for linear systems and least-squares problems.
+- [LAPACK](https://github.com/Reference-LAPACK/lapack): Routines for dense and banded linear systems, least squares, eigendecomposition, and SVD.
+- [LUSOL](https://github.com/nwh/lusol): Sparse LU factorization with support for factor updates.
+- [MAGMA](https://github.com/icl-utk-edu/magma): High-performance numerical linear algebra for heterogeneous CPU and GPU systems.
+- [MUMPS](https://mumps-solver.org/): Parallel multifrontal sparse direct solver.
+- [OpenBLAS](https://github.com/OpenMathLib/OpenBLAS): Optimized BLAS implementation for basic matrix operations; not a standalone optimization solver.
+- [PETSc](https://github.com/petsc/petsc): Parallel scientific computing toolkit for sparse linear systems, nonlinear equations, and time integration. This link is a GitHub mirror.
+- [PyAMG](https://github.com/pyamg/pyamg): Python algebraic multigrid library for building and studying sparse-system preconditioners.
+- [ScaLAPACK](https://github.com/Reference-ScaLAPACK/scalapack): Dense linear algebra routines for distributed-memory systems.
+- [SLATE](https://github.com/icl-utk-edu/slate): Dense linear algebra library for distributed heterogeneous systems.
+- [SLEPc](https://github.com/slepc/slepc): PETSc-based parallel library for eigenvalue problems, SVD, and related spectral problems. This link is a GitHub mirror.
+- [SPRAL](https://github.com/ralna/spral): Library for sparse direct methods, scaling, and related linear algebra algorithms.
+- [STRUMPACK](https://github.com/pghysels/STRUMPACK): Sparse direct solvers and preconditioning with structured compression.
+- [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse): Collection of sparse direct solvers and matrix algorithms, including CHOLMOD and UMFPACK. Check each component's license.
+- [SuperLU_DIST](https://github.com/xiaoyeli/superlu_dist): Distributed sparse LU factorization and linear system solver.
+- [Trilinos](https://github.com/trilinos/Trilinos): Scientific computing components for Krylov methods, direct solvers, multigrid, and nonlinear problems.
 
 <a name="differential-equations"></a>
-## 微分方程、有限元与多物理场
+## Differential Equations, Finite Elements, and Multiphysics
 
-- [AMReX](https://github.com/AMReX-Codes/amrex)：并行块结构自适应网格与 PDE 求解基础框架。
-- [Boost.Odeint](https://github.com/boostorg/odeint)：C++ ODE 数值积分组件，支持不同容器和计算后端。
-- [Cantera](https://github.com/Cantera/cantera)：化学动力学、热力学与传输的开源数值库，提供反应器和火焰计算。
-- [Clawpack](https://github.com/clawpack/clawpack)：守恒律与双曲型 PDE 的波传播算法套件。
-- [deal.II](https://github.com/dealii/dealii)：C++ 有限元库，用于离散化和求解 PDE，支持自适应加密。
-- [Dedalus](https://github.com/DedalusProject/dedalus)：用谱方法求解所定义的偏微分方程组。
-- [DifferentialEquations.jl](https://github.com/SciML/DifferentialEquations.jl)：Julia 微分方程统一入口，集成 ODE、DAE、SDE 等求解后端。
-- [Elmer](https://github.com/ElmerCSC/elmerfem)：多物理场有限元求解器，覆盖热、结构、流体等。
-- [FEniCSx / DOLFINx](https://github.com/FEniCS/dolfinx)：有限元计算环境，支持自动变分形式和 PETSc 求解。
-- [FiPy](https://github.com/usnistgov/fipy)：NIST 的 Python 有限体积 PDE 求解框架。
-- [Firedrake](https://github.com/firedrakeproject/firedrake)：面向自动化有限元计算的 Python 系统，使用 PETSc 等后端。
-- [FreeFEM](https://github.com/FreeFem/FreeFem-sources)：以专用语言表达有限元问题的 PDE 求解平台。
-- [Gridap.jl](https://github.com/gridap/Gridap.jl)：Julia 有限元 PDE 库，用弱形式表达问题。
-- [GSL](https://www.gnu.org/software/gsl/)：GNU 数值库，含 ODE、数值积分、求根和最小化例程。
-- [Kratos Multiphysics](https://github.com/KratosMultiphysics/Kratos)：多物理场数值模拟框架，涵盖结构、流体和耦合等应用。
-- [libMesh](https://github.com/libMesh/libmesh)：面向非结构网格的并行有限元库，支持自适应求解。
-- [MFEM](https://github.com/mfem/mfem)：高阶有限元库，可组合并行求解器处理 PDE。
-- [MOOSE](https://github.com/idaholab/moose)：可扩展的并行多物理场有限元求解框架，基于 libMesh 和 PETSc。
-- [Nek5000](https://github.com/Nek5000/Nek5000)：谱元法流体求解器，面向高阶大规模模拟。
-- [NGSolve](https://github.com/NGSolve/ngsolve)：高阶有限元与多物理场求解库。
-- [OpenFOAM](https://github.com/OpenFOAM/OpenFOAM-dev)：OpenFOAM Foundation 的开放 CFD 工具箱与求解器开发仓库。
-- [OrdinaryDiffEq.jl](https://github.com/SciML/OrdinaryDiffEq.jl)：Julia 的 ODE 积分算法库，覆盖刚性与非刚性问题。
-- [Palabos](https://gitlab.com/unigespc/palabos)：用格子 Boltzmann 方法求解流体问题。
-- [SciPy](https://github.com/scipy/scipy)：Python 数值计算库，含优化、积分、稀疏线性系统等求解功能。
-- [SU2](https://github.com/su2code/SU2)：CFD、多物理与伴随设计优化工具套件。
-- [SUNDIALS](https://github.com/LLNL/sundials)：常微分方程、微分代数方程、灵敏度分析和非线性方程求解器套件。
+- [AMReX](https://github.com/AMReX-Codes/amrex): Parallel framework for block-structured adaptive mesh refinement and PDE solvers.
+- [Boost.Odeint](https://github.com/boostorg/odeint): C++ numerical ODE integration component supporting different containers and compute backends.
+- [Cantera](https://github.com/Cantera/cantera): Open-source kinetics, thermodynamics, and transport library for calculations such as reactors and flames.
+- [Clawpack](https://github.com/clawpack/clawpack): Wave-propagation algorithms for conservation laws and hyperbolic PDEs.
+- [deal.II](https://github.com/dealii/dealii): C++ finite element library for discretizing and solving PDEs, with adaptive refinement.
+- [Dedalus](https://github.com/DedalusProject/dedalus): Spectral framework for solving user-defined systems of PDEs.
+- [DifferentialEquations.jl](https://github.com/SciML/DifferentialEquations.jl): Unified Julia interface to ODE, DAE, SDE, and other differential equation solvers.
+- [Elmer](https://github.com/ElmerCSC/elmerfem): Multiphysics finite element solver for thermal, structural, fluid, and related problems.
+- [FEniCSx / DOLFINx](https://github.com/FEniCS/dolfinx): Finite element environment with automated variational formulations and PETSc-based solving.
+- [FiPy](https://github.com/usnistgov/fipy): NIST's Python framework for finite-volume PDE solving.
+- [Firedrake](https://github.com/firedrakeproject/firedrake): Python system for automated finite element computation using PETSc and other backends.
+- [FreeFEM](https://github.com/FreeFem/FreeFem-sources): PDE solver platform with a domain-specific language for finite element problems.
+- [Gridap.jl](https://github.com/gridap/Gridap.jl): Julia finite element PDE library that expresses problems in weak form.
+- [GSL](https://www.gnu.org/software/gsl/): GNU numerical library with routines for ODEs, quadrature, root finding, and minimization.
+- [Kratos Multiphysics](https://github.com/KratosMultiphysics/Kratos): Numerical simulation framework for structural, fluid, and coupled multiphysics problems.
+- [libMesh](https://github.com/libMesh/libmesh): Parallel finite element library for unstructured meshes and adaptive solution.
+- [MFEM](https://github.com/mfem/mfem): High-order finite element library that can be combined with parallel solvers for PDEs.
+- [MOOSE](https://github.com/idaholab/moose): Scalable parallel finite element framework for multiphysics, built on libMesh and PETSc.
+- [Nek5000](https://github.com/Nek5000/Nek5000): Spectral element fluid solver for large high-order simulations.
+- [NGSolve](https://github.com/NGSolve/ngsolve): High-order finite element and multiphysics solver library.
+- [OpenFOAM](https://github.com/OpenFOAM/OpenFOAM-dev): OpenFOAM Foundation development repository for its open CFD toolbox and solvers.
+- [OrdinaryDiffEq.jl](https://github.com/SciML/OrdinaryDiffEq.jl): Julia ODE integration algorithms for stiff and nonstiff problems.
+- [Palabos](https://gitlab.com/unigespc/palabos): Lattice Boltzmann library for fluid simulation.
+- [SciPy](https://github.com/scipy/scipy): Python numerical library with optimization, integration, and sparse linear system solvers.
+- [SU2](https://github.com/su2code/SU2): Toolkit for CFD, multiphysics, and adjoint-based design optimization.
+- [SUNDIALS](https://github.com/LLNL/sundials): Solver suite for ODEs, DAEs, sensitivity analysis, and nonlinear equations.
 
 <a name="roots-transforms"></a>
-## 求根、FFT 与高精度数值计算
+## Root Finding, FFTs, and High-Precision Numerics
 
-- [FFTW](https://github.com/FFTW/fftw3)：快速 Fourier 变换库，支持不同尺寸及实数与复数数据。
-- [FINUFFT](https://github.com/flatironinstitute/finufft)：非均匀快速 Fourier 变换，支持多种配置和加速实现。
-- [FLINT](https://github.com/flintlib/flint)：数论与计算代数库，含整数、多项式及 Arb 任意精度球算术。
-- [IntervalArithmetic.jl](https://github.com/JuliaIntervals/IntervalArithmetic.jl)：Julia 区间算术库，可用于严格误差界与验证算法。
-- [MPFR](https://www.mpfr.org/)：带正确舍入的任意精度浮点运算库，适合数值验证。
-- [mpmath](https://github.com/mpmath/mpmath)：纯 Python 任意精度计算，支持求根、积分和常微分方程等。
-- [NLsolve.jl](https://github.com/JuliaNLSolvers/NLsolve.jl)：Julia 的非线性方程组求解器；包含 Newton 等方法。
-- [NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl)：Julia 的非线性方程组求根和非线性最小二乘工具。
-- [SageMath](https://github.com/sagemath/sage)：整合符号和数值计算的开源数学系统；不同算法依赖各自后端。
-- [SymPy](https://github.com/sympy/sympy)：符号计算系统，含代数方程求解与任意精度数值后端接口。
+- [FFTW](https://github.com/FFTW/fftw3): Fast Fourier transform library for different sizes and real or complex data.
+- [FINUFFT](https://github.com/flatironinstitute/finufft): Nonuniform fast Fourier transforms with multiple modes and accelerated implementations.
+- [FLINT](https://github.com/flintlib/flint): Number theory and computer algebra library with integer, polynomial, and Arb arbitrary-precision ball arithmetic.
+- [IntervalArithmetic.jl](https://github.com/JuliaIntervals/IntervalArithmetic.jl): Julia interval arithmetic library for rigorous error bounds and verified computation.
+- [MPFR](https://www.mpfr.org/): Correctly rounded arbitrary-precision floating-point library, useful for numerical verification.
+- [mpmath](https://github.com/mpmath/mpmath): Pure Python arbitrary-precision library with root finding, integration, and ODE routines.
+- [NLsolve.jl](https://github.com/JuliaNLSolvers/NLsolve.jl): Julia solver for nonlinear systems, including Newton-type methods.
+- [NonlinearSolve.jl](https://github.com/SciML/NonlinearSolve.jl): Julia tools for nonlinear systems and nonlinear least squares.
+- [SageMath](https://github.com/sagemath/sage): Open-source mathematics system combining symbolic and numerical computation through multiple backends.
+- [SymPy](https://github.com/sympy/sympy): Symbolic mathematics system with algebraic equation solving and arbitrary-precision numerical interfaces.
 
 <a name="domain-specific"></a>
-## 专用优化：图、随机规划、电力与金融
+## Specialized Optimization: Graphs, Stochastic Programming, Power, and Finance
 
-- [KaHIP](https://github.com/KaHIP/KaHIP)：多种图划分算法与工程实现。
-- [LEMON](https://lemon.cs.elte.hu/trac/lemon)：C++ 图优化库，包含流、匹配和最短路等算法。
-- [mpi-sppy](https://github.com/Pyomo/mpi-sppy)：以 MPI 并行求解基于情景的随机规划；依赖 Pyomo 与求解器。
-- [NetworkX](https://github.com/networkx/networkx)：Python 图算法库，适合核对流、匹配和路径等问题的中小实例。
-- [Pandapower](https://github.com/e2nIEE/pandapower)：电力系统建模与潮流、最优潮流、短路等计算。
-- [PIPS-IPM++](https://github.com/NCKempke/PIPS-IPMpp)：面向结构化大规模 LP 的并行内点法项目。
-- [PowerModels.jl](https://github.com/lanl-ansi/PowerModels.jl)：电网潮流与最优潮流建模工具，便于比较多种网络表述。
-- [PyPortfolioOpt](https://github.com/PyPortfolio/PyPortfolioOpt)：投资组合优化建模与算法工具，依赖 CVXPY 等后端。
-- [PyPSA](https://github.com/PyPSA/PyPSA)：电力与能源系统优化框架，使用独立 LP/MIP 后端。
-- [SCIP-SDP](https://github.com/scipopt/SCIP-SDP)：基于 SCIP 的混合整数半定规划扩展，依赖 SDP 后端。
-- [SDDP.jl](https://github.com/odow/SDDP.jl)：多阶段随机优化的随机对偶动态规划框架；依赖子问题后端。
-- [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl)：机组组合与 SCUC 建模及算法框架，支持对接不同优化求解器。
+- [KaHIP](https://github.com/KaHIP/KaHIP): Graph partitioning algorithms and their practical implementations.
+- [LEMON](https://lemon.cs.elte.hu/trac/lemon): C++ graph optimization library including flow, matching, and shortest-path algorithms.
+- [mpi-sppy](https://github.com/Pyomo/mpi-sppy): MPI-parallel scenario-based stochastic programming, using Pyomo and solver backends.
+- [NetworkX](https://github.com/networkx/networkx): Python graph algorithms, useful for cross-checking small and medium flow, matching, and path instances.
+- [Pandapower](https://github.com/e2nIEE/pandapower): Power-system modeling and analysis for power flow, optimal power flow, and short circuits.
+- [PIPS-IPM++](https://github.com/NCKempke/PIPS-IPMpp): Parallel interior-point project for large structured linear programs.
+- [PowerModels.jl](https://github.com/lanl-ansi/PowerModels.jl): Power flow and optimal power flow modeling tools for comparing network formulations.
+- [PyPortfolioOpt](https://github.com/PyPortfolio/PyPortfolioOpt): Portfolio optimization modeling and algorithms that use backends such as CVXPY.
+- [PyPSA](https://github.com/PyPSA/PyPSA): Power and energy system optimization framework using external LP and MIP solvers.
+- [SCIP-SDP](https://github.com/scipopt/SCIP-SDP): SCIP extension for mixed-integer semidefinite programming; requires an SDP backend.
+- [SDDP.jl](https://github.com/odow/SDDP.jl): Stochastic dual dynamic programming for multistage stochastic optimization; uses subproblem solvers.
+- [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl): Modeling and algorithm framework for unit commitment and SCUC, with multiple optional optimization backends.
 
 <a name="modeling"></a>
-## 建模接口、求解器绑定与可微优化
+## Modeling Interfaces, Solver Bindings, and Differentiable Optimization
 
-- [CasADi](https://github.com/casadi/casadi)：提供自动微分与动态优化建模，通过插件调用 NLP 等后端。
-- [CVXPY](https://github.com/cvxpy/cvxpy)：Python 凸优化建模语言；可选求解后端决定支持的模型、速度和许可证。
-- [CVXPYlayers](https://github.com/cvxpy/cvxpylayers)：可微凸优化层，面向机器学习框架；后端与求导实现另行核查。
-- [CVXR](https://github.com/cvxgrp/CVXR)：R 的规则化凸优化建模接口。
-- [diffcp](https://github.com/cvxgrp/diffcp)：对凸锥程序求解映射做隐式微分的工具。
-- [JuMP](https://github.com/jump-dev/JuMP.jl)：Julia 数学优化建模语言，通过 MathOptInterface 接入求解后端。
-- [Linopy](https://github.com/PyPSA/linopy)：使用带标签多维数组构造 LP、MIP 等模型。
-- [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl)：Julia 的底层模型与求解器抽象，承接 JuMP 等建模层。
-- [MiniZinc Python](https://github.com/MiniZinc/minizinc-python)：Python 访问 MiniZinc 工具链的接口；不自带求解引擎。
-- [MiniZinc](https://github.com/MiniZinc/libminizinc)：约束建模语言编译器和工具链，通过 FlatZinc 等接口调用后端。
-- [Optimization.jl](https://github.com/SciML/Optimization.jl)：Julia 优化统一接口，具体求解算法由所选后端决定。
-- [PuLP](https://github.com/coin-or/pulp)：Python LP/MILP 建模层，可调用多种独立求解器。
-- [Pyomo](https://github.com/Pyomo/pyomo)：Python 代数建模框架，覆盖线性、整数与非线性模型；通常需要外部求解器。
-- [PySAT](https://github.com/pysathq/pysat)：Python SAT 建模和调用工具，包含多种后端与基数编码；许可证按后端区分。
-- [PySCIPOpt](https://github.com/scipopt/PySCIPOpt)：SCIP 的 Python 接口，支持建模和自定义求解插件。
-- [QuadraticModels.jl](https://github.com/JuliaSmoothOptimizers/QuadraticModels.jl)：Julia 二次优化模型结构与接口，供后端和算法研究使用。
-- [ZIMPL](https://github.com/scipopt/zimpl)：将代数建模描述转成可交给求解器的模型。
+- [CasADi](https://github.com/casadi/casadi): Automatic differentiation and dynamic optimization modeling, with plugins for NLP and other solvers.
+- [CVXPY](https://github.com/cvxpy/cvxpy): Python convex optimization modeling language; model support, performance, and licensing depend on the backend.
+- [CVXPYlayers](https://github.com/cvxpy/cvxpylayers): Differentiable convex optimization layers for machine learning frameworks; check backends and differentiation methods separately.
+- [CVXR](https://github.com/cvxgrp/CVXR): R modeling interface for disciplined convex optimization.
+- [diffcp](https://github.com/cvxgrp/diffcp): Implicit differentiation of the solution map of a convex cone program.
+- [JuMP](https://github.com/jump-dev/JuMP.jl): Julia mathematical optimization modeling language that connects to solvers through MathOptInterface.
+- [Linopy](https://github.com/PyPSA/linopy): Builds LP, MIP, and related models with labeled multidimensional arrays.
+- [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl): Julia model and solver abstraction used by modeling layers such as JuMP.
+- [MiniZinc Python](https://github.com/MiniZinc/minizinc-python): Python interface to the MiniZinc toolchain; it does not supply a solver engine.
+- [MiniZinc](https://github.com/MiniZinc/libminizinc): Constraint modeling compiler and toolchain that calls backends through interfaces such as FlatZinc.
+- [Optimization.jl](https://github.com/SciML/Optimization.jl): Unified Julia optimization interface, with algorithms provided by the selected backend.
+- [PuLP](https://github.com/coin-or/pulp): Python modeling layer for LP and MILP that can call several standalone solvers.
+- [Pyomo](https://github.com/Pyomo/pyomo): Python algebraic modeling framework for linear, integer, and nonlinear models; typically requires an external solver.
+- [PySAT](https://github.com/pysathq/pysat): Python SAT modeling and solver interface with several backends and cardinality encodings; check each backend's license.
+- [PySCIPOpt](https://github.com/scipopt/PySCIPOpt): Python interface to SCIP, with support for modeling and custom solver plugins.
+- [QuadraticModels.jl](https://github.com/JuliaSmoothOptimizers/QuadraticModels.jl): Julia quadratic model data structures and interfaces for solver development and algorithm research.
+- [ZIMPL](https://github.com/scipopt/zimpl): Translates algebraic model descriptions into formats that solvers can consume.
 
 <a name="ai-generated-solver"></a>
 ## AI-generated-solver
 
-区分开源的**生成后算法代码**和**生成框架**。专用启发式不能当通用求解器；可复现结果也不自动等于最优性证明。
+This section distinguishes **published generated algorithms** from **frameworks that generate algorithms**. A specialized heuristic is not a general-purpose solver, and a reproducible result is not necessarily a proof of optimality.
 
-### 已公开的生成算法与验证材料
+### Published Generated Algorithms and Evaluation Artifacts
 
-- [FunSearch · Bin Packing](https://github.com/google-deepmind/funsearch/tree/main/bin_packing)：公开由 FunSearch 发现的一维在线装箱启发式，以及复现实验的评测代码。求解结果受实例分布影响；代码和材料的许可分别以上游说明为准。
-- [AlphaEvolve · Maths](https://github.com/google-deepmind/alphaevolve/tree/main/maths)：公开特定数学问题的初始程序、发现结果与验证代码。收录的是已发布的研究工件，不把它当成通用求解器。
-- [OpenEvolve · Circle Packing](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/circle_packing/best_program.py)：公开演化得到的 26 圆堆积候选程序；同目录有独立评价函数。这里不转述排名，也未运行复现。
+- [FunSearch · Bin Packing](https://github.com/google-deepmind/funsearch/tree/main/bin_packing): Publishes discovered heuristics for one-dimensional online bin packing and evaluation code for reproduction. Results depend on the instance distribution; check upstream terms for code and other materials separately.
+- [AlphaEvolve · Maths](https://github.com/google-deepmind/alphaevolve/tree/main/maths): Publishes initial programs, discovered results, and verification code for specific mathematical problems. These are research artifacts, not a general-purpose solver.
+- [OpenEvolve · Circle Packing](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/circle_packing/best_program.py): Publishes an evolved candidate program for packing 26 circles, with an evaluator in the same directory. This catalog does not endorse a ranking or claim reproduction.
 
-### 求解算法生成框架
+### Algorithm Generation Frameworks
 
-- [Evolution of Heuristics (EoH)](https://github.com/FeiLiu36/EoH)：用 LLM 迭代生成与演化启发式，提供组合优化示例及评测流程。
-- [ReEvo](https://github.com/ai4co/reevo)：反思式演化超启发式框架，可为指定组合优化问题生成启发式代码。
-- [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve)：开源演化式代码搜索框架，包含算法发现示例；模型与 API 可另有依赖。
-- [LLM4AD](https://github.com/Optima-CityU/LLM4AD)：LLM 算法设计研究框架，包含任务、方法及评测接口。
-- [HeurAgenix](https://github.com/microsoft/HeurAgenix)：让 LLM 生成、改进和选择组合优化启发式的研究框架。
+- [Evolution of Heuristics (EoH)](https://github.com/FeiLiu36/EoH): Uses LLMs to generate and evolve heuristics iteratively, with combinatorial optimization examples and evaluation workflows.
+- [ReEvo](https://github.com/ai4co/reevo): Reflective evolutionary hyper-heuristic framework that generates heuristics for specified combinatorial optimization problems.
+- [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve): Open-source evolutionary code search framework with algorithm discovery examples; models and API access may have separate requirements.
+- [LLM4AD](https://github.com/Optima-CityU/LLM4AD): Research framework for LLM-based algorithm design with tasks, methods, and evaluation interfaces.
+- [HeurAgenix](https://github.com/microsoft/HeurAgenix): Research framework for using LLMs to generate, improve, and select combinatorial optimization heuristics.
+
+<a name="coding-agent-assisted"></a>
+### Coding-agent-assisted solver development
+
+Entries need an explicit maintainer disclosure, release note, or co-authored implementation record. Evidence is limited to the disclosed contribution and does not establish algorithmic originality, performance, or independent reproduction. An MCP interface, agent skill, or `CLAUDE.md` alone does not qualify.
+
+#### LP / MIP and constraint solvers
+
+- [mipx](https://github.com/spoorendonk/mipx): The maintainer reports building this C++ branch-and-cut MIP solver from scratch with Claude Code. Python bindings are available; the project is still under development. `MIT`. [Development evidence](https://github.com/spoorendonk/mipx#mipx)
+- [Crestline](https://github.com/asross/crestline): The maintainer reports that Claude Opus 5.5 programmed this solver with limited guidance. It ports substantial parts of HiGHS to Rust and adds graph-based large-neighborhood search; it is not a clean-sheet implementation. `MIT`. [Development evidence](https://github.com/asross/crestline#crestline)
+- [clp-mip-java](https://github.com/jacob-feldman/clp-mip-java): The author reports using OpenAI Codex to add Java branch-and-bound to clp-java. Node LP relaxations still use native COIN-OR CLP. `MIT`. [Development evidence](https://www.linkedin.com/pulse/how-llm-built-another-java-mip-solver-jacob-feldman-phd-0vcjc)
+- [optimizam](https://github.com/hillegass/optimizam): Pure-Rust LP/MILP, constraint, and nonlinear solver. The public initial LP/MILP implementation commit credits Claude as a co-author. `MIT / Apache-2.0`. [Development evidence](https://github.com/hillegass/optimizam/commit/81059946c0fa5d071c24fa49e13b22b08382d8d7)
+- [LP-IP-craft](https://github.com/dietmarwo/LP-IP-craft): Native Rust LP/MIP solver with Python bindings. A Claude-co-authored implementation commit covers root-node policy, integer presolve, and pricing. `MIT`. [Development evidence](https://github.com/dietmarwo/LP-IP-craft/commit/0374c622582c503b567e449966cd56d35a678929)
+
+#### NLP / MINLP solvers
+
+- [discopt](https://github.com/jkitchin/discopt): MINLP modeling and solving with a Rust core and Python interface, including spatial branch-and-bound. It can also call backends such as POUNCE and HiGHS. `EPL-2.0`. [Development evidence](https://kitchingroup.cheme.cmu.edu/posts/agentic-science/index.html)
+- [POUNCE](https://github.com/jkitchin/pounce): Rust interior-point solver family that began as an Ipopt port and covers NLP, convex QP, and conic optimization. `EPL-2.0`. [Development evidence](https://kitchingroup.cheme.cmu.edu/posts/agentic-science/index.html)
+- [ripopt](https://github.com/jkitchin/ripopt): Rust NLP interior-point solver the author reports creating with Claude Code. Deprecated upstream in favor of POUNCE. `EPL-2.0`. [Development evidence](https://www.linkedin.com/posts/john-kitchin-6b959038_ripoptmanuscriptripoptpdf-at-main-jkitchin-activity-7444363647134576640-Ku7k)
+- [SQP-craft](https://github.com/dietmarwo/SQP-craft): Rust SQP solver with Python bindings. A Claude-co-authored change covers a curvature-backend experiment; some modes use QP backends such as Clarabel. `MIT`. [Development evidence](https://github.com/dietmarwo/SQP-craft/commit/8a0a4e0b6482b691ae4ae5e5bf9b3c845661b87f)
+
+#### Numerical linear algebra: components for optimization
+
+- [FERAL](https://github.com/jkitchin/feral): Rust sparse symmetric indefinite direct linear solver used by optimization methods such as interior-point algorithms. A Claude-co-authored commit changes solver assembly. `MIT`. [Development evidence](https://github.com/jkitchin/feral/commit/0d29668ff3054e7181c94ec483e4a8574faef516)
+
+#### Related projects: adapters and evaluation, not new solver kernels
+
+- [JSR 331](https://github.com/OpenRulesSupport/jsr331): Java constraint and optimization modeling API. The 3.0.0 release notes credit Codex for work on solver adapters. Not a standalone solver kernel; check module and backend licenses. [Development evidence](https://jsr331.org/release-3-0-0-of-november-2026/)
+- [optopt](https://github.com/berkorbay/optopt): Research harness for agent control and evaluation of existing MIP solvers such as HiGHS and SCIP. The project discloses agent assistance in experiment design and execution. Not a new solver. `MIT`. [Development evidence](https://github.com/berkorbay/optopt#optopt)
 
 <a name="benchmarks"></a>
-## 基准与验证
+## Benchmarks and Verification
 
-这一节不是求解器清单。公开数据、检查器和依赖后端的授权可能不同。
+This section lists benchmarks and verification tools rather than solvers. Public datasets, checkers, and their dependencies may be subject to different terms.
 
-- [CUTEst](https://github.com/ralna/CUTEst)：连续优化问题库与统一测试环境。
-- [DIMACS Challenges](https://dimacs.rutgers.edu/programs/implementation-challenges)：图与组合优化基准挑战及数据入口。
-- [FLARE](https://github.com/henryrobbins/flare)：以 Lean 验证部分 MILP 等价改写；不负责求解。
-- [FrontierOR](https://github.com/Minw913/FrontierOR)：算法生成评测基准，提供问题、实例和可行性检查机制；不是 AI 生成求解器。参考实现或部分任务可能依赖商业后端，数据另有条款。
-- [MiniZinc Challenge](https://www.minizinc.org/challenge/)：约束求解器比赛、实例和历史赛果。
-- [MINLPLib](https://www.minlplib.org/)：混合整数非线性规划实例库。
-- [MIPLIB](https://miplib.zib.de/)：用于比较 MIP 求解器的实例与已知解。
-- [Mittelmann Benchmarks](https://plato.asu.edu/bench.html)：独立优化软件基准；比较前注意版本、预处理和硬件口径。
-- [Netlib LP](https://netlib.org/lp/data/)：经典 LP 测试集。
-- [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html)：包含装箱、排程、集合划分等经典运筹实例。
-- [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf)：交流最优潮流基准网络与实例。
-- [PGLib-UC](https://github.com/power-grid-lib/pglib-uc)：机组组合问题基准，用于核对模型与求解质量。
-- [QPLIB](https://qplib.zib.de/)：连续和混合整数二次优化测试集。
-- [SAT Competition](https://satcompetition.github.io/)：SAT 求解评测、基准和赛果入口。
-- [SDPLIB](https://github.com/vsdp/SDPLIB)：半定规划经典基准实例集合。
-- [SuiteSparse Matrix Collection](https://sparse.tamu.edu/)：真实稀疏矩阵集合，用于稀疏算法和线性系统基准。
-- [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/)：旅行商与相关组合问题实例。
-- [VIPR](https://github.com/scipopt/vipr)：用有理数精确算术检查 MILP 证书；与 SCIP 的精确模式配合。
+- [CUTEst](https://github.com/ralna/CUTEst): Collection of continuous optimization problems with a common testing environment.
+- [DIMACS Challenges](https://dimacs.rutgers.edu/programs/implementation-challenges): Benchmark challenges and datasets for graph algorithms and combinatorial optimization.
+- [FLARE](https://github.com/henryrobbins/flare): Uses Lean to verify certain MILP reformulations; does not solve the models.
+- [FrontierOR](https://github.com/Minw913/FrontierOR): Benchmark for algorithm generation, with problem statements, instances, and feasibility checking. Some reference implementations or tasks may rely on commercial backends; data terms are separate.
+- [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
+- [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
+- [MIPLIB](https://miplib.zib.de/): Mixed-integer programming benchmark instances with known solutions or bounds.
+- [Mittelmann Benchmarks](https://plato.asu.edu/bench.html): Independent optimization software benchmarks; compare versions, preprocessing, and hardware before drawing conclusions.
+- [Netlib LP](https://netlib.org/lp/data/): Classic linear programming test collection.
+- [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html): Classic operations research instances for problems such as packing, scheduling, and set partitioning.
+- [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf): Benchmark networks and instances for AC optimal power flow.
+- [PGLib-UC](https://github.com/power-grid-lib/pglib-uc): Unit commitment benchmarks for checking models and solution quality.
+- [QPLIB](https://qplib.zib.de/): Test collection for continuous and mixed-integer quadratic optimization.
+- [SAT Competition](https://satcompetition.github.io/): SAT solver evaluation, benchmark instances, and historical results.
+- [SDPLIB](https://github.com/vsdp/SDPLIB): Classic test instances for semidefinite programming.
+- [SuiteSparse Matrix Collection](https://sparse.tamu.edu/): Real-world sparse matrices for benchmarking sparse algorithms and linear system solvers.
+- [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/): Instances for the traveling salesperson problem and related combinatorial problems.
+- [VIPR](https://github.com/scipopt/vipr): Checks MILP certificates in exact rational arithmetic; can be used with SCIP's exact mode.
 
 <a name="scope"></a>
-## 收录与维护
+## Scope and Maintenance
 
-**收录门槛：**主目录链接到官方源码或项目维护页。闭源商业产品、仅有免费试用的产品、没有开放代码的论文不放入开源求解器列表；运行框架、可选后端、模型权重和基准数据的授权另行核对。
+**Inclusion.** Link to official source code or an upstream project page. Proprietary commercial solvers, free trials of closed software, and papers without open code are not included as open-source solvers. Check the terms for runtimes, optional backends, model weights, and benchmark data separately.
 
-**复现口径：**保留版本或提交、输入哈希、硬件、线程、随机种子、容差与时限。先用独立检查器验证可行性，再比较首次可行解时间、目标值、界和最终 gap。不同硬件或经不同预处理的历史榜单不能直接当成同条件实测。
+**Reproducibility.** Record the release or commit, input hash, hardware, thread count, random seed, tolerances, and time limit. Verify feasibility independently before comparing time to first feasible solution, objective, bound, and final gap. Historical leaderboards from different hardware or preprocessing settings are not matched experiments.
 
-**维护：**按 `项目名 + 官方源码链接 + 问题类型 + 主要限制` 补充条目。默认不重复列同一项目的各语言绑定；接口确有独立用途时放建模分类。此目录不包含性能排名，也未逐项安装运行。
+**Maintenance.** Add entries with a project name, upstream source link, problem type, and main limitations. Avoid listing multiple bindings for one project unless a binding has a distinct use. This catalog does not rank performance or claim that every project was installed and run.
 
-结构参考 [Awesome 的维护指南](https://github.com/sindresorhus/awesome/blob/main/awesome.md)、[Awesome Optimization](https://github.com/ebrahimpichka/awesome-optimization)、[Awesome Scientific Computing](https://github.com/nschloe/awesome-scientific-computing) 与 [Awesome Open Source Solvers](https://github.com/shvyac/awesome-open-source-solvers)。查找后端可参阅 [JuMP 支持表](https://jump.dev/JuMP.jl/stable/installation/) 与 [AMPL 开源后端目录](https://ampl.com/products/solvers/open-source-solvers/)；它们并非本清单的排名来源。
+The structure draws on the [Awesome maintenance guide](https://github.com/sindresorhus/awesome/blob/main/awesome.md), [Awesome Optimization](https://github.com/ebrahimpichka/awesome-optimization), [Awesome Scientific Computing](https://github.com/nschloe/awesome-scientific-computing), and [Awesome Open Source Solvers](https://github.com/shvyac/awesome-open-source-solvers). The [JuMP solver table](https://jump.dev/JuMP.jl/stable/installation/) and the [AMPL open-source solver directory](https://ampl.com/products/solvers/open-source-solvers/) are useful for discovering backends, not for ranking this catalog.
