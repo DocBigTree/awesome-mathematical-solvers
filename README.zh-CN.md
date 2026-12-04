@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **198 项求解器、工具和 AI 研究项目**，以及 **21 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **201 项求解器、工具和 AI 研究项目**，以及 **21 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -58,6 +58,7 @@
 - [cuPDLPx](https://github.com/MIT-Lu-Lab/cuPDLPx)：用于 NVIDIA GPU 的线性规划求解器，采用带重启的 Halpern PDHG。 `Apache-2.0`。
 - [H-PDLP](https://github.com/MIT-Lu-Lab/H-PDLP)：用于 NVIDIA GPU 的一阶 LP 求解器，借助齐次自对偶嵌入检测原始和对偶不可行；含整数变量的输入按 LP 松弛求解。 `Apache-2.0`。
 - [CoolPDLP.jl](https://github.com/JuliaDecisionFocusedLearning/CoolPDLP.jl)：Julia 线性规划求解器，支持 JuMP，并通过 KernelAbstractions 支持 CPU 及多种 GPU 后端。 `MIT`。
+- [HPR-LP](https://github.com/PolyU-IOR/HPR-LP)：Julia 线性规划求解器，在 CPU 和 NVIDIA GPU 上实现 Halpern–Peaceman–Rachford 方法。 `MIT`。
 - [MadIPM.jl](https://github.com/madsuite-org/MadIPM.jl)：用于 LP 和 QP 的 Julia 原始–对偶内点求解器；文档给出的 GPU 工作流程面向 LP，使用 NVIDIA cuDSS。 `MIT`。
 
 <a name="cp-routing"></a>
@@ -232,6 +233,8 @@
 - [PyPSA](https://github.com/PyPSA/PyPSA)：电力与能源系统优化框架，使用独立 LP/MIP 后端。
 - [SCIP-SDP](https://github.com/scipopt/SCIP-SDP)：基于 SCIP 的混合整数半定规划扩展，依赖 SDP 后端。
 - [SDDP.jl](https://github.com/odow/SDDP.jl)：多阶段随机优化的随机对偶动态规划框架；依赖子问题后端。
+- [Egret](https://github.com/grid-parity-exchange/Egret)：基于 Python/Pyomo 的电网优化建模框架，包括机组组合模型，调用外部求解器。仅使用开源求解器时，机组组合测试主要覆盖 LP 松弛。 `BSD-3-Clause`。
+- [GOC3Benchmark.jl](https://github.com/lanl-ansi/GOC3Benchmark.jl)：ARPA-E GO Challenge 3 交流机组组合的 Julia 参考实现，分阶段处理机组组合、交流最优潮流和备用分配。命令行的机组组合阶段默认用 Gurobi，也提供 HiGHS 选项。 `BSD-3-Clause`。
 - [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl)：机组组合与 SCUC 建模及算法框架，支持对接不同优化求解器。
 
 ### 下料与装箱

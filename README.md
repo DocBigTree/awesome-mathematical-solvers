@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **198 solvers, tools, and AI research entries** plus **21 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **201 solvers, tools, and AI research entries** plus **21 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -58,6 +58,7 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [cuPDLPx](https://github.com/MIT-Lu-Lab/cuPDLPx): NVIDIA GPU LP solver based on restarted Halpern PDHG. `Apache-2.0`.
 - [H-PDLP](https://github.com/MIT-Lu-Lab/H-PDLP): First-order NVIDIA GPU solver using a homogeneous self-dual LP embedding for primal and dual infeasibility detection. Integer inputs are solved as LP relaxations. `Apache-2.0`.
 - [CoolPDLP.jl](https://github.com/JuliaDecisionFocusedLearning/CoolPDLP.jl): Julia LP solver with JuMP and CPU or multiple GPU backend targets via KernelAbstractions. `MIT`.
+- [HPR-LP](https://github.com/PolyU-IOR/HPR-LP): Julia linear programming solver implementing the Halpern Peaceman–Rachford method for CPU and NVIDIA GPU. `MIT`.
 - [MadIPM.jl](https://github.com/madsuite-org/MadIPM.jl): Julia primal–dual interior-point solver for LP and QP. The documented GPU workflow is for LP and uses NVIDIA cuDSS. `MIT`.
 
 <a name="cp-routing"></a>
@@ -232,6 +233,8 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [PyPSA](https://github.com/PyPSA/PyPSA): Power and energy system optimization framework using external LP and MIP solvers.
 - [SCIP-SDP](https://github.com/scipopt/SCIP-SDP): SCIP extension for mixed-integer semidefinite programming; requires an SDP backend.
 - [SDDP.jl](https://github.com/odow/SDDP.jl): Stochastic dual dynamic programming for multistage stochastic optimization; uses subproblem solvers.
+- [Egret](https://github.com/grid-parity-exchange/Egret): Python/Pyomo power-system modeling framework with unit commitment formulations. Uses external solvers; the open-source-only unit commitment tests mostly cover LP relaxations. `BSD-3-Clause`.
+- [GOC3Benchmark.jl](https://github.com/lanl-ansi/GOC3Benchmark.jl): Julia reference implementation for ARPA-E GO Challenge 3 AC unit commitment. Separates commitment, AC optimal power flow, and reserve allocation. The CLI defaults to Gurobi for commitment and documents a HiGHS option. `BSD-3-Clause`.
 - [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl): Modeling and algorithm framework for unit commitment and SCUC, with multiple optional optimization backends.
 
 ### Cutting Stock and Packing
