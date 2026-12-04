@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **180 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **183 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -274,12 +274,17 @@
 - [optimizam](https://github.com/hillegass/optimizam)：纯 Rust 的 LP/MILP、约束规划和非线性求解器；公开 LP/MILP 初版提交列出 Claude 为共同作者。 `MIT / Apache-2.0`. [开发证据](https://github.com/hillegass/optimizam/commit/81059946c0fa5d071c24fa49e13b22b08382d8d7)
 - [LP-IP-craft](https://github.com/dietmarwo/LP-IP-craft)：带 Python 接口的原生 Rust LP/MIP 求解器；Claude 联署的实现提交涉及根节点策略、整数预处理和定价。 `MIT`. [开发证据](https://github.com/dietmarwo/LP-IP-craft/commit/0374c622582c503b567e449966cd56d35a678929)
 
+- [SolverForge](https://github.com/SolverForge/solverforge)：Rust 约束规划引擎，可在时间或步数限制下构建并改进排程和路径方案。维护者明确披露在开发中使用 AI，未指明具体代理。 `Apache-2.0`。 [开发声明](https://github.com/SolverForge/solverforge/blob/a610739fb/README.md#contributing)
+
 #### NLP / MINLP 求解器
 
 - [discopt](https://github.com/jkitchin/discopt)：以 Rust 核心和 Python 接口实现 MINLP 建模与求解，包括空间分支定界；同时可调用 POUNCE、HiGHS 等后端。 `EPL-2.0`. [开发证据](https://kitchingroup.cheme.cmu.edu/posts/agentic-science/index.html)
 - [POUNCE](https://github.com/jkitchin/pounce)：源于 Ipopt 的 Rust 内点求解器系列，覆盖 NLP、凸 QP 与锥规划。 `EPL-2.0`. [开发证据](https://kitchingroup.cheme.cmu.edu/posts/agentic-science/index.html)
 - [ripopt](https://github.com/jkitchin/ripopt)：作者报告用 Claude Code 创建的 Rust NLP 内点求解器；上游已弃用，建议看后继 POUNCE。 `EPL-2.0`. [开发证据](https://www.linkedin.com/posts/john-kitchin-6b959038_ripoptmanuscriptripoptpdf-at-main-jkitchin-activity-7444363647134576640-Ku7k)
 - [SQP-craft](https://github.com/dietmarwo/SQP-craft)：Rust/Python 顺序二次规划求解器；Claude 联署的改动覆盖曲率后端实验，部分模式使用 Clarabel 等 QP 后端。 `MIT`. [开发证据](https://github.com/dietmarwo/SQP-craft/commit/8a0a4e0b6482b691ae4ae5e5bf9b3c845661b87f)
+
+- [opt](https://github.com/SauersML/opt)：Rust 非线性优化库，提供 BFGS、牛顿信赖域及自适应三次正则化。Claude 联署的提交加入基于目标函数的负曲率检查。 `AGPL-3.0-or-later`。 [实现提交](https://github.com/SauersML/opt/commit/4e00eaad0ca56955f86ed02a337f5573e8ef63d0)
+- [arael](https://github.com/harakas/arael)：Rust 非线性最小二乘框架，支持符号微分和 Levenberg–Marquardt。Claude 联署的提交修改了 faer 后端的超节点求解。 `MIT`；可选后端另有许可。 [后端提交](https://github.com/harakas/arael/commit/f4ed5b94b08679503505c96e695e6818cf98a461)
 
 #### 数值线性代数：优化内核的组成部分
 

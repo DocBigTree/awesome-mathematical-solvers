@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **180 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **183 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -274,12 +274,17 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 - [optimizam](https://github.com/hillegass/optimizam): Pure-Rust LP/MILP, constraint, and nonlinear solver. The public initial LP/MILP implementation commit credits Claude as a co-author. `MIT / Apache-2.0`. [Development evidence](https://github.com/hillegass/optimizam/commit/81059946c0fa5d071c24fa49e13b22b08382d8d7)
 - [LP-IP-craft](https://github.com/dietmarwo/LP-IP-craft): Native Rust LP/MIP solver with Python bindings. A Claude-co-authored implementation commit covers root-node policy, integer presolve, and pricing. `MIT`. [Development evidence](https://github.com/dietmarwo/LP-IP-craft/commit/0374c622582c503b567e449966cd56d35a678929)
 
+- [SolverForge](https://github.com/SolverForge/solverforge): Rust constraint planning engine that constructs and improves schedules and routes under time or step limits. The maintainers disclose using AI in development, without naming a specific agent. `Apache-2.0`. [Development disclosure](https://github.com/SolverForge/solverforge/blob/a610739fb/README.md#contributing)
+
 #### NLP / MINLP solvers
 
 - [discopt](https://github.com/jkitchin/discopt): MINLP modeling and solving with a Rust core and Python interface, including spatial branch-and-bound. It can also call backends such as POUNCE and HiGHS. `EPL-2.0`. [Development evidence](https://kitchingroup.cheme.cmu.edu/posts/agentic-science/index.html)
 - [POUNCE](https://github.com/jkitchin/pounce): Rust interior-point solver family that began as an Ipopt port and covers NLP, convex QP, and conic optimization. `EPL-2.0`. [Development evidence](https://kitchingroup.cheme.cmu.edu/posts/agentic-science/index.html)
 - [ripopt](https://github.com/jkitchin/ripopt): Rust NLP interior-point solver the author reports creating with Claude Code. Deprecated upstream in favor of POUNCE. `EPL-2.0`. [Development evidence](https://www.linkedin.com/posts/john-kitchin-6b959038_ripoptmanuscriptripoptpdf-at-main-jkitchin-activity-7444363647134576640-Ku7k)
 - [SQP-craft](https://github.com/dietmarwo/SQP-craft): Rust SQP solver with Python bindings. A Claude-co-authored change covers a curvature-backend experiment; some modes use QP backends such as Clarabel. `MIT`. [Development evidence](https://github.com/dietmarwo/SQP-craft/commit/8a0a4e0b6482b691ae4ae5e5bf9b3c845661b87f)
+
+- [opt](https://github.com/SauersML/opt): Rust nonlinear optimization library with BFGS, Newton trust-region, and adaptive cubic regularization. A Claude-co-authored commit adds an objective-based negative-curvature check. `AGPL-3.0-or-later`. [Implementation commit](https://github.com/SauersML/opt/commit/4e00eaad0ca56955f86ed02a337f5573e8ef63d0)
+- [arael](https://github.com/harakas/arael): Rust nonlinear least-squares framework with symbolic differentiation and Levenberg–Marquardt. A Claude-co-authored change updates the supernodal solve in the faer backend. `MIT`; optional backends have their own terms. [Backend commit](https://github.com/harakas/arael/commit/f4ed5b94b08679503505c96e695e6818cf98a461)
 
 #### Numerical linear algebra: components for optimization
 
