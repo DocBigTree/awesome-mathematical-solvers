@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **183 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **185 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -255,6 +255,8 @@ This section distinguishes **published generated algorithms** from **frameworks 
 
 ### Algorithm Generation Frameworks
 
+- [FOMTools](https://github.com/stellatogrp/fomtools): Framework for generating specialized first-order LP and convex QP solvers. The paper reports Claude Opus 5.5 writing and tuning C, OpenMP, and CUDA implementations checked against fixed numerical references. The package is `Apache-2.0`; the companion archive's license is not established here. [Paper](https://arxiv.org/html/2610.26743v2#S5.SS2) · [Generated outputs](https://github.com/stellatogrp/fomtools_experiments/releases/tag/v0.1.0)
+
 - [Evolution of Heuristics (EoH)](https://github.com/FeiLiu36/EoH): Uses LLMs to generate and evolve heuristics iteratively, with combinatorial optimization examples and evaluation workflows.
 - [ReEvo](https://github.com/ai4co/reevo): Reflective evolutionary hyper-heuristic framework that generates heuristics for specified combinatorial optimization problems.
 - [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve): Open-source evolutionary code search framework with algorithm discovery examples; models and API access may have separate requirements.
@@ -296,6 +298,8 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 - [Xolver](https://github.com/fuqi-jia/Xolver): C++ SMT solver with exact rational and real-algebraic theory engines and a CaDiCaL-based core. The maintainers describe AI assistance with implementation, review, and testing; UNSAT evidence coverage is partial. `Apache-2.0`. [Development disclosure](https://github.com/fuqi-jia/Xolver/blob/b98e5e4bd1ab0895eb795fa2a0e65f9888e88bb1/README.md#L130)
 
 #### Related projects: adapters and evaluation, not new solver kernels
+
+- [optlens](https://github.com/jjd-lab/optlens): LP/MILP diagnostics for IISs, feasibility repairs, and what-if comparisons using existing solver backends. The initial diagnostic-engine commit credits Claude; this is not a new solver kernel. `Apache-2.0`. [Implementation commit](https://github.com/jjd-lab/optlens/commit/5589e21764936b15315d35d50305fe15b004a7f0)
 
 - [JSR 331](https://github.com/OpenRulesSupport/jsr331): Java constraint and optimization modeling API. The 3.0.0 release notes credit Codex for work on solver adapters. Not a standalone solver kernel; check module and backend licenses. [Development evidence](https://jsr331.org/release-3-0-0-of-november-2026/)
 - [optopt](https://github.com/berkorbay/optopt): Research harness for agent control and evaluation of existing MIP solvers such as HiGHS and SCIP. The project discloses agent assistance in experiment design and execution. Not a new solver. `MIT`. [Development evidence](https://github.com/berkorbay/optopt#optopt)

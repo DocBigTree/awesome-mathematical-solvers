@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **183 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **185 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -255,6 +255,8 @@
 
 ### 求解算法生成框架
 
+- [FOMTools](https://github.com/stellatogrp/fomtools)：面向参数化 LP 和凸 QP 的一阶求解器生成框架。论文披露用 Claude Opus 5.5 编写和调优 C、OpenMP 及 CUDA 实现，并与固定数值参考结果核对。软件包采用 `Apache-2.0`；不据此推定配套归档的许可。 [论文](https://arxiv.org/html/2610.26743v2#S5.SS2) · [生成结果](https://github.com/stellatogrp/fomtools_experiments/releases/tag/v0.1.0)
+
 - [Evolution of Heuristics (EoH)](https://github.com/FeiLiu36/EoH)：用 LLM 迭代生成与演化启发式，提供组合优化示例及评测流程。
 - [ReEvo](https://github.com/ai4co/reevo)：反思式演化超启发式框架，可为指定组合优化问题生成启发式代码。
 - [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve)：开源演化式代码搜索框架，包含算法发现示例；模型与 API 可另有依赖。
@@ -296,6 +298,8 @@
 - [Xolver](https://github.com/fuqi-jia/Xolver)：C++ SMT 求解器，具备精确有理数和实代数数理论求解模块，核心使用 CaDiCaL。维护者披露 AI 辅助实现、审查和测试；不可满足（UNSAT）证据尚未覆盖所有情况。 `Apache-2.0`。 [开发声明](https://github.com/fuqi-jia/Xolver/blob/b98e5e4bd1ab0895eb795fa2a0e65f9888e88bb1/README.md#L130)
 
 #### 相邻项目：适配器与评测，不是新内核
+
+- [optlens](https://github.com/jjd-lab/optlens)：LP/MILP 诊断工具，通过现有求解后端查找 IIS、修复不可行模型并做情景对比。诊断引擎初始提交有 Claude 联署，不是新的求解器内核。 `Apache-2.0`。 [实现提交](https://github.com/jjd-lab/optlens/commit/5589e21764936b15315d35d50305fe15b004a7f0)
 
 - [JSR 331](https://github.com/OpenRulesSupport/jsr331)：Java 约束和优化建模 API；3.0.0 的发布说明确认 Codex 辅助新增和更新适配器。它不是独立的求解内核；按模块和后端查看许可。 [开发证据](https://jsr331.org/release-3-0-0-of-november-2026/)
 - [optopt](https://github.com/berkorbay/optopt)：用代理控制和评测 HiGHS、SCIP 等现有 MIP 求解器的研究工具；作者披露代理参与实验设计与执行。不是新求解器。 `MIT`. [开发证据](https://github.com/berkorbay/optopt#optopt)
