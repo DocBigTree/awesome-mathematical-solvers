@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **190 项求解器、工具和 AI 研究项目**，以及 **19 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **196 项求解器、工具和 AI 研究项目**，以及 **20 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -51,6 +51,14 @@
 - [SoPlex](https://github.com/scipopt/soplex)：修正单纯形 LP 求解器，支持有理数精确求解。
 - [Symphony](https://github.com/coin-or/SYMPHONY)：COIN-OR 的可扩展 MILP 分支切割框架。
 - [Tulip.jl](https://github.com/ds4dm/Tulip.jl)：纯 Julia 的 LP 内点求解器，可使用不同数值精度。
+
+### 面向 GPU 的线性规划求解器
+
+- [cuPDLP-C](https://github.com/COPT-Public/cuPDLP-C)：一阶 PDLP 的 C 实现，用于线性规划，支持 CPU 和可选 CUDA 构建。自有代码采用 `MIT`；[随附组件的许可另计](https://github.com/COPT-Public/cuPDLP-C/blob/main/THIRD_PARTY_NOTICES)。
+- [cuPDLPx](https://github.com/MIT-Lu-Lab/cuPDLPx)：用于 NVIDIA GPU 的线性规划求解器，采用带重启的 Halpern PDHG。 `Apache-2.0`。
+- [H-PDLP](https://github.com/MIT-Lu-Lab/H-PDLP)：用于 NVIDIA GPU 的一阶 LP 求解器，借助齐次自对偶嵌入检测原始和对偶不可行；含整数变量的输入按 LP 松弛求解。 `Apache-2.0`。
+- [CoolPDLP.jl](https://github.com/JuliaDecisionFocusedLearning/CoolPDLP.jl)：Julia 线性规划求解器，支持 JuMP，并通过 KernelAbstractions 支持 CPU 及多种 GPU 后端。 `MIT`。
+- [MadIPM.jl](https://github.com/madsuite-org/MadIPM.jl)：用于 LP 和 QP 的 Julia 原始–对偶内点求解器；文档给出的 GPU 工作流程面向 LP，使用 NVIDIA cuDSS。 `MIT`。
 
 <a name="cp-routing"></a>
 ## 约束规划、排程与车辆路径
@@ -283,6 +291,7 @@
 - [LP-IP-craft](https://github.com/dietmarwo/LP-IP-craft)：带 Python 接口的原生 Rust LP/MIP 求解器；Claude 联署的实现提交涉及根节点策略、整数预处理和定价。 `MIT`. [开发证据](https://github.com/dietmarwo/LP-IP-craft/commit/0374c622582c503b567e449966cd56d35a678929)
 
 - [SolverForge](https://github.com/SolverForge/solverforge)：Rust 约束规划引擎，可在时间或步数限制下构建并改进排程和路径方案。维护者明确披露在开发中使用 AI，未指明具体代理。 `Apache-2.0`。 [开发声明](https://github.com/SolverForge/solverforge/blob/a610739fb/README.md#contributing)
+- [Sundial](https://github.com/NMitchem/Sundial)：Rust/WebGPU 一阶线性规划求解器。两项 Claude Fable 5 联署提交分别实现未缩放、无矩阵路径的原始权重平衡，以及在 GPU 上检测不可行或无界并在 CPU 上核验证书。 `MIT OR Apache-2.0`。 [权重实现](https://github.com/NMitchem/Sundial/commit/b63dd1389934481278d929f381137ae82279d99d) · [检测实现](https://github.com/NMitchem/Sundial/commit/e61a0b3d7b00fe2f7abe639a7b2a448fb3f2dcd1)
 
 #### NLP / MINLP 求解器
 
@@ -327,6 +336,7 @@
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/)：约束求解器比赛、实例和历史赛果。
 - [MINLPLib](https://www.minlplib.org/)：混合整数非线性规划实例库。
 - [MIPLIB](https://miplib.zib.de/)：用于比较 MIP 求解器的实例与已知解。
+- [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas)：从 MIPLIB 2017 派生的不可行和无界模型。LP 对比用[连续版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0)，需要整数约束时用[恢复整数类型的版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1)。数据许可按实例核对。
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html)：独立优化软件基准；比较前注意版本、预处理和硬件口径。
 - [Netlib LP](https://netlib.org/lp/data/)：经典 LP 测试集。
 - [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html)：包含装箱、排程、集合划分等经典运筹实例。

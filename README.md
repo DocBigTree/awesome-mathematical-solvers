@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **190 solvers, tools, and AI research entries** plus **19 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **196 solvers, tools, and AI research entries** plus **20 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -51,6 +51,14 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [SoPlex](https://github.com/scipopt/soplex): Revised simplex LP solver with support for exact rational arithmetic.
 - [Symphony](https://github.com/coin-or/SYMPHONY): Extensible COIN-OR branch-and-cut framework for MILP.
 - [Tulip.jl](https://github.com/ds4dm/Tulip.jl): Pure Julia interior-point LP solver that supports multiple numerical precisions.
+
+### GPU-capable linear programming solvers
+
+- [cuPDLP-C](https://github.com/COPT-Public/cuPDLP-C): C implementation of first-order PDLP for LP, with CPU and optional CUDA builds. Project-owned code is `MIT`; [bundled components have separate terms](https://github.com/COPT-Public/cuPDLP-C/blob/main/THIRD_PARTY_NOTICES).
+- [cuPDLPx](https://github.com/MIT-Lu-Lab/cuPDLPx): NVIDIA GPU LP solver based on restarted Halpern PDHG. `Apache-2.0`.
+- [H-PDLP](https://github.com/MIT-Lu-Lab/H-PDLP): First-order NVIDIA GPU solver using a homogeneous self-dual LP embedding for primal and dual infeasibility detection. Integer inputs are solved as LP relaxations. `Apache-2.0`.
+- [CoolPDLP.jl](https://github.com/JuliaDecisionFocusedLearning/CoolPDLP.jl): Julia LP solver with JuMP and CPU or multiple GPU backend targets via KernelAbstractions. `MIT`.
+- [MadIPM.jl](https://github.com/madsuite-org/MadIPM.jl): Julia primal–dual interior-point solver for LP and QP. The documented GPU workflow is for LP and uses NVIDIA cuDSS. `MIT`.
 
 <a name="cp-routing"></a>
 ## Constraint Programming, Scheduling, and Vehicle Routing
@@ -283,6 +291,7 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 - [LP-IP-craft](https://github.com/dietmarwo/LP-IP-craft): Native Rust LP/MIP solver with Python bindings. A Claude-co-authored implementation commit covers root-node policy, integer presolve, and pricing. `MIT`. [Development evidence](https://github.com/dietmarwo/LP-IP-craft/commit/0374c622582c503b567e449966cd56d35a678929)
 
 - [SolverForge](https://github.com/SolverForge/solverforge): Rust constraint planning engine that constructs and improves schedules and routes under time or step limits. The maintainers disclose using AI in development, without naming a specific agent. `Apache-2.0`. [Development disclosure](https://github.com/SolverForge/solverforge/blob/a610739fb/README.md#contributing)
+- [Sundial](https://github.com/NMitchem/Sundial): Rust/WebGPU first-order LP solver. Two commits co-authored by Claude Fable 5 implement primal-weight balancing on the unscaled matrix-free path and GPU infeasibility/unboundedness detection with CPU-side certificate checks. `MIT OR Apache-2.0`. [Weighting commit](https://github.com/NMitchem/Sundial/commit/b63dd1389934481278d929f381137ae82279d99d) · [Detection commit](https://github.com/NMitchem/Sundial/commit/e61a0b3d7b00fe2f7abe639a7b2a448fb3f2dcd1)
 
 #### NLP / MINLP solvers
 
@@ -327,6 +336,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
 - [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
 - [MIPLIB](https://miplib.zib.de/): Mixed-integer programming benchmark instances with known solutions or bounds.
+- [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas): Derived infeasible and unbounded models. Use the [continuous LP release](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0) for LP comparisons, or the [release restoring integrality](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1) for mixed-integer work. Data terms vary by instance.
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html): Independent optimization software benchmarks; compare versions, preprocessing, and hardware before drawing conclusions.
 - [Netlib LP](https://netlib.org/lp/data/): Classic linear programming test collection.
 - [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html): Classic operations research instances for problems such as packing, scheduling, and set partitioning.
