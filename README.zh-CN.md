@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **189 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **190 项求解器、工具和 AI 研究项目**，以及 **19 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -254,6 +254,7 @@
 
 ### 已公开的生成算法与验证材料
 
+- [Autoresearch Sudoku](https://github.com/Rkcr7/autoresearch-sudoku)：采用 MIT 许可的 9×9 数独 Rust 求解器。维护者披露使用 Claude Code 生成求解器并迭代调优。项目公开实现与评测工具；部分报告所用的基准集同时为调优提供了反馈。 [调优流程](https://github.com/Rkcr7/autoresearch-sudoku/blob/main/src/program.md)
 - [FunSearch · Bin Packing](https://github.com/google-deepmind/funsearch/tree/main/bin_packing)：公开由 FunSearch 发现的一维在线装箱启发式，以及复现实验的评测代码。求解结果受实例分布影响；代码和材料的许可分别以上游说明为准。
 - [AlphaEvolve · Maths](https://github.com/google-deepmind/alphaevolve/tree/main/maths)：公开特定数学问题的初始程序、发现结果与验证代码。收录的是已发布的研究工件，不把它当成通用求解器。
 - [OpenEvolve · Circle Packing](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/circle_packing/best_program.py)：公开演化得到的 26 圆堆积候选程序；同目录有独立评价函数。这里不转述排名，也未运行复现。
@@ -333,6 +334,7 @@
 - [PGLib-UC](https://github.com/power-grid-lib/pglib-uc)：机组组合问题基准，用于核对模型与求解质量。
 - [QPLIB](https://qplib.zib.de/)：连续和混合整数二次优化测试集。
 - [SAT Competition](https://satcompetition.github.io/)：SAT 求解评测、基准和赛果入口。
+- [SMT-COMP](https://smt-comp.github.io/2026/results/)：独立 SMT 求解器评测，按逻辑与赛道公布结果及处理后的数据，并提供[参赛工件与系统说明](https://smt-comp.github.io/2026/participants/)。
 - [SDPLIB](https://github.com/vsdp/SDPLIB)：半定规划经典基准实例集合。
 - [SuiteSparse Matrix Collection](https://sparse.tamu.edu/)：真实稀疏矩阵集合，用于稀疏算法和线性系统基准。
 - [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/)：旅行商与相关组合问题实例。

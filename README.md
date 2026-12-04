@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **189 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **190 solvers, tools, and AI research entries** plus **19 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -254,6 +254,7 @@ This section distinguishes **published generated algorithms** from **frameworks 
 
 ### Published Generated Algorithms and Evaluation Artifacts
 
+- [Autoresearch Sudoku](https://github.com/Rkcr7/autoresearch-sudoku): MIT-licensed Rust solver for 9×9 Sudoku that the maintainer credits Claude Code with generating and iteratively tuning. The project publishes the solver and benchmark harness; some reported benchmark sets also supplied tuning feedback. [Tuning protocol](https://github.com/Rkcr7/autoresearch-sudoku/blob/main/src/program.md)
 - [FunSearch · Bin Packing](https://github.com/google-deepmind/funsearch/tree/main/bin_packing): Publishes discovered heuristics for one-dimensional online bin packing and evaluation code for reproduction. Results depend on the instance distribution; check upstream terms for code and other materials separately.
 - [AlphaEvolve · Maths](https://github.com/google-deepmind/alphaevolve/tree/main/maths): Publishes initial programs, discovered results, and verification code for specific mathematical problems. These are research artifacts, not a general-purpose solver.
 - [OpenEvolve · Circle Packing](https://github.com/algorithmicsuperintelligence/openevolve/blob/main/examples/circle_packing/best_program.py): Publishes an evolved candidate program for packing 26 circles, with an evaluator in the same directory. This catalog does not endorse a ranking or claim reproduction.
@@ -333,6 +334,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [PGLib-UC](https://github.com/power-grid-lib/pglib-uc): Unit commitment benchmarks for checking models and solution quality.
 - [QPLIB](https://qplib.zib.de/): Test collection for continuous and mixed-integer quadratic optimization.
 - [SAT Competition](https://satcompetition.github.io/): SAT solver evaluation, benchmark instances, and historical results.
+- [SMT-COMP](https://smt-comp.github.io/2026/results/): Independent SMT solver evaluation with results by logic and track, processed data, and [participant submissions and system descriptions](https://smt-comp.github.io/2026/participants/).
 - [SDPLIB](https://github.com/vsdp/SDPLIB): Classic test instances for semidefinite programming.
 - [SuiteSparse Matrix Collection](https://sparse.tamu.edu/): Real-world sparse matrices for benchmarking sparse algorithms and linear system solvers.
 - [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/): Instances for the traveling salesperson problem and related combinatorial problems.
