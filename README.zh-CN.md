@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **196 项求解器、工具和 AI 研究项目**，以及 **20 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **198 项求解器、工具和 AI 研究项目**，以及 **21 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -234,6 +234,11 @@
 - [SDDP.jl](https://github.com/odow/SDDP.jl)：多阶段随机优化的随机对偶动态规划框架；依赖子问题后端。
 - [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl)：机组组合与 SCUC 建模及算法框架，支持对接不同优化求解器。
 
+### 下料与装箱
+
+- [PackingSolver](https://github.com/fontanf/packingsolver)：C++ 工具，支持一维下料和考虑余料的多规格装箱，以及二维直切、不规则形状和三维装箱。提供命令行与 Python 接口。 `MIT`。 [一维模型文档](https://fontanf.github.io/packingsolver/onedimensional.html)
+- [0xdoublesharp/bin-packing](https://github.com/0xdoublesharp/bin-packing)：Rust 下料与装箱库，提供 Node.js 和 WebAssembly 绑定。一维模型支持多种原料规格、库存上限、切缝损耗和修边。 `MIT`。 [v0.6.2 证书校验范围](https://github.com/0xdoublesharp/bin-packing/releases/tag/v0.6.2)
+
 <a name="modeling"></a>
 ## 建模接口、求解器绑定与可微优化
 
@@ -335,6 +340,7 @@
 - [FrontierOR](https://github.com/Minw913/FrontierOR)：算法生成评测基准，提供问题、实例和可行性检查机制；不是 AI 生成求解器。参考实现或部分任务可能依赖商业后端，数据另有条款。
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/)：约束求解器比赛、实例和历史赛果。
 - [MINLPLib](https://www.minlplib.org/)：混合整数非线性规划实例库。
+- [BPPLIB](https://github.com/mdelorme2/BPPLIB)：一维装箱和下料的基准、参考算法与文献。库声明采用 `CC BY-NC-ND 4.0`，再分发或商用前请核对许可。
 - [MIPLIB](https://miplib.zib.de/)：用于比较 MIP 求解器的实例与已知解。
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas)：从 MIPLIB 2017 派生的不可行和无界模型。LP 对比用[连续版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0)，需要整数约束时用[恢复整数类型的版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1)。数据许可按实例核对。
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html)：独立优化软件基准；比较前注意版本、预处理和硬件口径。

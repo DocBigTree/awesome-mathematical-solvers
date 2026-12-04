@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **196 solvers, tools, and AI research entries** plus **20 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **198 solvers, tools, and AI research entries** plus **21 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -234,6 +234,11 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [SDDP.jl](https://github.com/odow/SDDP.jl): Stochastic dual dynamic programming for multistage stochastic optimization; uses subproblem solvers.
 - [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl): Modeling and algorithm framework for unit commitment and SCUC, with multiple optional optimization backends.
 
+### Cutting Stock and Packing
+
+- [PackingSolver](https://github.com/fontanf/packingsolver): C++ toolkit for 1D stock cutting and variable-size packing with leftovers, as well as 2D guillotine, irregular and 3D packing. CLI and Python interfaces. `MIT`. [1D documentation](https://fontanf.github.io/packingsolver/onedimensional.html)
+- [0xdoublesharp/bin-packing](https://github.com/0xdoublesharp/bin-packing): Rust cutting-stock and packing library with Node.js and WebAssembly bindings. The 1D model includes multiple stock sizes, inventory caps, kerf and trim. `MIT`. [Certificate-checking scope in v0.6.2](https://github.com/0xdoublesharp/bin-packing/releases/tag/v0.6.2)
+
 <a name="modeling"></a>
 ## Modeling Interfaces, Solver Bindings, and Differentiable Optimization
 
@@ -335,6 +340,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [FrontierOR](https://github.com/Minw913/FrontierOR): Benchmark for algorithm generation, with problem statements, instances, and feasibility checking. Some reference implementations or tasks may rely on commercial backends; data terms are separate.
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
 - [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
+- [BPPLIB](https://github.com/mdelorme2/BPPLIB): 1D bin-packing and cutting-stock benchmarks, reference algorithms, and literature. The library declares `CC BY-NC-ND 4.0`; check the terms before redistributing data or using it commercially.
 - [MIPLIB](https://miplib.zib.de/): Mixed-integer programming benchmark instances with known solutions or bounds.
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas): Derived infeasible and unbounded models. Use the [continuous LP release](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0) for LP comparisons, or the [release restoring integrality](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1) for mixed-integer work. Data terms vary by instance.
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html): Independent optimization software benchmarks; compare versions, preprocessing, and hardware before drawing conclusions.
