@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **178 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **180 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -284,6 +284,11 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 #### Numerical linear algebra: components for optimization
 
 - [FERAL](https://github.com/jkitchin/feral): Rust sparse symmetric indefinite direct linear solver used by optimization methods such as interior-point algorithms. A Claude-co-authored commit changes solver assembly. `MIT`. [Development evidence](https://github.com/jkitchin/feral/commit/0d29668ff3054e7181c94ec483e4a8574faef516)
+
+#### SMT feasibility solvers
+
+- [Primo](https://github.com/primo-solver/primo): C++ solver for quantifier-free linear real arithmetic (QF-LRA), using CaDiCaL through IPASIR-UP. The authors report human-supervised clean-room development with Claude Code and OpenAI Codex. Primo-owned code: `MIT`. [Development paper](https://arxiv.org/html/2609.16706)
+- [Xolver](https://github.com/fuqi-jia/Xolver): C++ SMT solver with exact rational and real-algebraic theory engines and a CaDiCaL-based core. The maintainers describe AI assistance with implementation, review, and testing; UNSAT evidence coverage is partial. `Apache-2.0`. [Development disclosure](https://github.com/fuqi-jia/Xolver/blob/b98e5e4bd1ab0895eb795fa2a0e65f9888e88bb1/README.md#L130)
 
 #### Related projects: adapters and evaluation, not new solver kernels
 

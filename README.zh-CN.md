@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **178 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **180 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -284,6 +284,11 @@
 #### 数值线性代数：优化内核的组成部分
 
 - [FERAL](https://github.com/jkitchin/feral)：Rust 稀疏对称不定直接线性求解器，供内点法等使用；Claude 联署提交涉及求解器组装。 `MIT`. [开发证据](https://github.com/jkitchin/feral/commit/0d29668ff3054e7181c94ec483e4a8574faef516)
+
+#### SMT 可满足性求解器
+
+- [Primo](https://github.com/primo-solver/primo)：用于无量词线性实数算术（QF-LRA）的 C++ 求解器，通过 IPASIR-UP 调用 CaDiCaL。作者披露在人工监督下用 Claude Code 和 OpenAI Codex 进行净室开发。Primo 自有代码采用 `MIT`。 [开发论文](https://arxiv.org/html/2609.16706)
+- [Xolver](https://github.com/fuqi-jia/Xolver)：C++ SMT 求解器，具备精确有理数和实代数数理论求解模块，核心使用 CaDiCaL。维护者披露 AI 辅助实现、审查和测试；不可满足（UNSAT）证据尚未覆盖所有情况。 `Apache-2.0`。 [开发声明](https://github.com/fuqi-jia/Xolver/blob/b98e5e4bd1ab0895eb795fa2a0e65f9888e88bb1/README.md#L130)
 
 #### 相邻项目：适配器与评测，不是新内核
 
