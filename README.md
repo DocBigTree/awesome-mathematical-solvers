@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **185 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **187 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -287,6 +287,11 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 
 - [opt](https://github.com/SauersML/opt): Rust nonlinear optimization library with BFGS, Newton trust-region, and adaptive cubic regularization. A Claude-co-authored commit adds an objective-based negative-curvature check. `AGPL-3.0-or-later`. [Implementation commit](https://github.com/SauersML/opt/commit/4e00eaad0ca56955f86ed02a337f5573e8ef63d0)
 - [arael](https://github.com/harakas/arael): Rust nonlinear least-squares framework with symbolic differentiation and Levenberg–Marquardt. A Claude-co-authored change updates the supernodal solve in the faer backend. `MIT`; optional backends have their own terms. [Backend commit](https://github.com/harakas/arael/commit/f4ed5b94b08679503505c96e695e6818cf98a461)
+- [ipax](https://github.com/wahln/ipax): Python Array API primal–dual interior-point solver for large-scale constrained nonlinear optimization. A commit co-authored by Claude Fable 5.1 adds an opt-in matrix-free feasibility restoration method; the dense method remains the default at that revision. `Apache-2.0`. [Implementation commit](https://github.com/wahln/ipax/commit/957039897037c12063c5cfa310f4f3bddc94838d)
+
+#### Conic solvers
+
+- [ConicIP.jl](https://github.com/MPF-Optimization-Laboratory/ConicIP.jl): Pure-Julia interior-point solver for convex quadratic objectives with polyhedral, second-order, or semidefinite cone constraints. A commit credits Claude Code for changes including strict-interiority safeguards in the line search and symbolic factorization reuse in the reduced KKT solver. `MIT`. [Implementation commit](https://github.com/MPF-Optimization-Laboratory/ConicIP.jl/commit/c887d5d4824722343bf6163ca99396b676446c2f)
 
 #### Numerical linear algebra: components for optimization
 

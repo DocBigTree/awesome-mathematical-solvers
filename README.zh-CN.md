@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **185 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **187 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -287,6 +287,11 @@
 
 - [opt](https://github.com/SauersML/opt)：Rust 非线性优化库，提供 BFGS、牛顿信赖域及自适应三次正则化。Claude 联署的提交加入基于目标函数的负曲率检查。 `AGPL-3.0-or-later`。 [实现提交](https://github.com/SauersML/opt/commit/4e00eaad0ca56955f86ed02a337f5573e8ef63d0)
 - [arael](https://github.com/harakas/arael)：Rust 非线性最小二乘框架，支持符号微分和 Levenberg–Marquardt。Claude 联署的提交修改了 faer 后端的超节点求解。 `MIT`；可选后端另有许可。 [后端提交](https://github.com/harakas/arael/commit/f4ed5b94b08679503505c96e695e6818cf98a461)
+- [ipax](https://github.com/wahln/ipax)：兼容 Python Array API 的原始–对偶内点求解器，面向大规模约束非线性优化。Claude Fable 5.1 联署的提交新增可选的矩阵无关可行性恢复方法；该版本仍默认使用稠密方法。 `Apache-2.0`。 [实现提交](https://github.com/wahln/ipax/commit/957039897037c12063c5cfa310f4f3bddc94838d)
+
+#### 锥规划求解器
+
+- [ConicIP.jl](https://github.com/MPF-Optimization-Laboratory/ConicIP.jl)：纯 Julia 内点求解器，支持带多面锥、二阶锥或半正定锥约束的凸二次目标。注明 Claude Code 辅助的提交包括线搜索的严格内点保护，以及约化 KKT 求解器的符号分解复用。 `MIT`。 [实现提交](https://github.com/MPF-Optimization-Laboratory/ConicIP.jl/commit/c887d5d4824722343bf6163ca99396b676446c2f)
 
 #### 数值线性代数：优化内核的组成部分
 
