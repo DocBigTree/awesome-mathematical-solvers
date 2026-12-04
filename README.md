@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **187 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **189 solvers, tools, and AI research entries** plus **18 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -160,6 +160,11 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse): Collection of sparse direct solvers and matrix algorithms, including CHOLMOD and UMFPACK. Check each component's license.
 - [SuperLU_DIST](https://github.com/xiaoyeli/superlu_dist): Distributed sparse LU factorization and linear system solver.
 - [Trilinos](https://github.com/trilinos/Trilinos): Scientific computing components for Krylov methods, direct solvers, multigrid, and nonlinear problems.
+
+#### Solver selection and dispatch
+
+- [NeuralLinearSolve.jl](https://github.com/SciML/NeuralLinearSolve.jl): Julia selector that predicts a solver label from a sparse matrix's pattern: UMFPACK, KLU, or MKL Pardiso. The package is `MIT`; the solvers have separate licenses.
+- [SmartSolve.jl](https://github.com/Smart-Solve-AI/SmartSolve.jl): Julia toolbox that benchmarks candidate numerical methods and generates dispatch rules from matrix features and measured speed–accuracy trade-offs. `MIT`.
 
 <a name="differential-equations"></a>
 ## Differential Equations, Finite Elements, and Multiphysics

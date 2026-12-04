@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **187 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **189 项求解器、工具和 AI 研究项目**，以及 **18 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -160,6 +160,11 @@
 - [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse)：稀疏直接法与矩阵算法集合，包含 CHOLMOD、UMFPACK；许可证按组件核对。
 - [SuperLU_DIST](https://github.com/xiaoyeli/superlu_dist)：分布式稀疏 LU 分解和线性系统求解。
 - [Trilinos](https://github.com/trilinos/Trilinos)：科学计算组件集合，含 Krylov、直接法、多重网格及非线性求解。
+
+#### 求解器选择与分派
+
+- [NeuralLinearSolve.jl](https://github.com/SciML/NeuralLinearSolve.jl)：根据稀疏矩阵的结构预测建议使用的直接求解器，在 UMFPACK、KLU 和 MKL Pardiso 中选择。工具本身采用 `MIT`，求解器许可另计。
+- [SmartSolve.jl](https://github.com/Smart-Solve-AI/SmartSolve.jl)：Julia 工具箱，对候选数值方法进行基准测试，再结合矩阵特征和实测的速度与精度权衡生成分派规则。 `MIT`。
 
 <a name="differential-equations"></a>
 ## 微分方程、有限元与多物理场
