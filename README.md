@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **201 solvers, tools, and AI research entries** plus **22 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **201 solvers, tools, and AI research entries** plus **23 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -341,6 +341,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [DIMACS Challenges](https://dimacs.rutgers.edu/programs/implementation-challenges): Benchmark challenges and datasets for graph algorithms and combinatorial optimization.
 - [FLARE](https://github.com/henryrobbins/flare): Uses Lean to verify certain MILP reformulations; does not solve the models.
 - [FrontierOR](https://github.com/Minw913/FrontierOR): Benchmark for algorithm generation, with problem statements, instances, and feasibility checking. Some reference implementations or tasks may rely on commercial backends; data terms are separate.
+- [CFDLLMBench V2](https://github.com/NLR-Theseus/cfdllmbench): Public benchmark for CFD numerics, Python PDE solver generation with reference-error and grid-convergence checks, and workflows using existing OpenFOAM solvers. `BSD-3-Clause`.
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
 - [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB): 1D bin-packing and cutting-stock benchmarks, reference algorithms, and literature. The library declares `CC BY-NC-ND 4.0`; check the terms before redistributing data or using it commercially.

@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **201 项求解器、工具和 AI 研究项目**，以及 **22 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **201 项求解器、工具和 AI 研究项目**，以及 **23 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -341,6 +341,7 @@
 - [DIMACS Challenges](https://dimacs.rutgers.edu/programs/implementation-challenges)：图与组合优化基准挑战及数据入口。
 - [FLARE](https://github.com/henryrobbins/flare)：以 Lean 验证部分 MILP 等价改写；不负责求解。
 - [FrontierOR](https://github.com/Minw913/FrontierOR)：算法生成评测基准，提供问题、实例和可行性检查机制；不是 AI 生成求解器。参考实现或部分任务可能依赖商业后端，数据另有条款。
+- [CFDLLMBench V2](https://github.com/NLR-Theseus/cfdllmbench)：公开基准，分别评估 CFD 数值知识、Python PDE 求解器生成（与参考解对比并核验网格收敛）和使用现有 OpenFOAM 求解器的工作流。 `BSD-3-Clause`。
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/)：约束求解器比赛、实例和历史赛果。
 - [MINLPLib](https://www.minlplib.org/)：混合整数非线性规划实例库。
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB)：一维装箱和下料的基准、参考算法与文献。库声明采用 `CC BY-NC-ND 4.0`，再分发或商用前请核对许可。
