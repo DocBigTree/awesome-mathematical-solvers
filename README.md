@@ -237,7 +237,7 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [SDDP.jl](https://github.com/odow/SDDP.jl): Stochastic dual dynamic programming for multistage stochastic optimization; uses subproblem solvers.
 - [Egret](https://github.com/grid-parity-exchange/Egret): Python/Pyomo power-system modeling framework with unit commitment formulations. Uses external solvers; the open-source-only unit commitment tests mostly cover LP relaxations. `BSD-3-Clause`.
 - [GOC3Benchmark.jl](https://github.com/lanl-ansi/GOC3Benchmark.jl): Julia reference implementation for ARPA-E GO Challenge 3 AC unit commitment. Separates commitment, AC optimal power flow, and reserve allocation. The CLI defaults to Gurobi for commitment and documents a HiGHS option. `BSD-3-Clause`.
-- [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl): Modeling and algorithm framework for unit commitment and SCUC, with multiple optional optimization backends.
+- [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl): Modeling and algorithm framework for unit commitment and SCUC, with multiple optional optimization backends. Includes an independent solution validator; [v0.4.3](https://github.com/ANL-CEEESA/UnitCommitment.jl/releases/tag/v0.4.3) fixes scenario-level load curtailment in the demand-balance check.
 
 ### Cutting Stock and Packing
 
