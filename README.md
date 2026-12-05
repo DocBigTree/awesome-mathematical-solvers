@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **201 solvers, tools, and AI research entries** plus **23 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **203 solvers, tools, and AI research entries** plus **23 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -241,6 +241,7 @@ A curated catalog of open-source mathematical optimization and numerical computi
 
 - [PackingSolver](https://github.com/fontanf/packingsolver): C++ toolkit for 1D stock cutting and variable-size packing with leftovers, as well as 2D guillotine, irregular and 3D packing. CLI and Python interfaces. `MIT`. [1D documentation](https://fontanf.github.io/packingsolver/onedimensional.html)
 - [0xdoublesharp/bin-packing](https://github.com/0xdoublesharp/bin-packing): Rust cutting-stock and packing library with Node.js and WebAssembly bindings. The 1D model includes multiple stock sizes, inventory caps, kerf and trim. `MIT`. [Certificate-checking scope in v0.6.2](https://github.com/0xdoublesharp/bin-packing/releases/tag/v0.6.2)
+- [Kerf](https://github.com/TxsharDev/Kerf): 1D cutting-stock application with physical remnant inventory and plan provenance. It solves an integer master over generated columns with SciPy/HiGHS, checks feasibility, and can fall back to a greedy plan. Its covering model permits overproduction. `MIT`.
 
 <a name="modeling"></a>
 ## Modeling Interfaces, Solver Bindings, and Differentiable Optimization
@@ -300,6 +301,7 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 
 - [SolverForge](https://github.com/SolverForge/solverforge): Rust constraint planning engine that constructs and improves schedules and routes under time or step limits. The maintainers disclose using AI in development, without naming a specific agent. `Apache-2.0`. [Development disclosure](https://github.com/SolverForge/solverforge/blob/a610739fb/README.md#contributing)
 - [Sundial](https://github.com/NMitchem/Sundial): Rust/WebGPU first-order LP solver. Two commits co-authored by Claude Fable 5 implement primal-weight balancing on the unscaled matrix-free path and GPU infeasibility/unboundedness detection with CPU-side certificate checks. `MIT OR Apache-2.0`. [Weighting commit](https://github.com/NMitchem/Sundial/commit/b63dd1389934481278d929f381137ae82279d99d) · [Detection commit](https://github.com/NMitchem/Sundial/commit/e61a0b3d7b00fe2f7abe639a7b2a448fb3f2dcd1)
+- [shostako/cutting-stock](https://github.com/shostako/cutting-stock): Single-stock-length 1D cutting-stock application with exact demand. Uses HiGHS arc-flow to minimize stock count, then CP-SAT to minimize distinct patterns at that count, subject to pattern enumeration and solver limits. Claude Opus 4.8 co-authored the two-stage model integration; the optimization backends are existing solvers. `MIT`. [Implementation commit](https://github.com/shostako/cutting-stock/commit/9ab70f625059aa3a60c8d694d253af773487c0e5)
 
 #### NLP / MINLP solvers
 

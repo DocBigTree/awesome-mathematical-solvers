@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **201 项求解器、工具和 AI 研究项目**，以及 **23 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **203 项求解器、工具和 AI 研究项目**，以及 **23 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -241,6 +241,7 @@
 
 - [PackingSolver](https://github.com/fontanf/packingsolver)：C++ 工具，支持一维下料和考虑余料的多规格装箱，以及二维直切、不规则形状和三维装箱。提供命令行与 Python 接口。 `MIT`。 [一维模型文档](https://fontanf.github.io/packingsolver/onedimensional.html)
 - [0xdoublesharp/bin-packing](https://github.com/0xdoublesharp/bin-packing)：Rust 下料与装箱库，提供 Node.js 和 WebAssembly 绑定。一维模型支持多种原料规格、库存上限、切缝损耗和修边。 `MIT`。 [v0.6.2 证书校验范围](https://github.com/0xdoublesharp/bin-packing/releases/tag/v0.6.2)
+- [Kerf](https://github.com/TxsharDev/Kerf)：一维下料应用，管理实物余料库存并记录方案来源。用 SciPy/HiGHS 求解候选列构成的整数主问题，提供可行性检查和贪心回退。覆盖模型允许超产。 `MIT`。
 
 <a name="modeling"></a>
 ## 建模接口、求解器绑定与可微优化
@@ -300,6 +301,7 @@
 
 - [SolverForge](https://github.com/SolverForge/solverforge)：Rust 约束规划引擎，可在时间或步数限制下构建并改进排程和路径方案。维护者明确披露在开发中使用 AI，未指明具体代理。 `Apache-2.0`。 [开发声明](https://github.com/SolverForge/solverforge/blob/a610739fb/README.md#contributing)
 - [Sundial](https://github.com/NMitchem/Sundial)：Rust/WebGPU 一阶线性规划求解器。两项 Claude Fable 5 联署提交分别实现未缩放、无矩阵路径的原始权重平衡，以及在 GPU 上检测不可行或无界并在 CPU 上核验证书。 `MIT OR Apache-2.0`。 [权重实现](https://github.com/NMitchem/Sundial/commit/b63dd1389934481278d929f381137ae82279d99d) · [检测实现](https://github.com/NMitchem/Sundial/commit/e61a0b3d7b00fe2f7abe639a7b2a448fb3f2dcd1)
+- [shostako/cutting-stock](https://github.com/shostako/cutting-stock)：单一原料长度的一维下料应用，严格满足需求。用 HiGHS 弧流模型最小化原料根数，在该根数下用 CP-SAT 最小化切割模式种类，受模式枚举与求解限制。两阶段建模集成的提交有 Claude Opus 4.8 联署，求解后端为既有求解器。 `MIT`。 [实现提交](https://github.com/shostako/cutting-stock/commit/9ab70f625059aa3a60c8d694d253af773487c0e5)
 
 #### NLP / MINLP 求解器
 
