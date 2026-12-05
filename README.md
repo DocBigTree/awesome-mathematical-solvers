@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **206 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **207 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -237,6 +237,7 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [SDDP.jl](https://github.com/odow/SDDP.jl): Stochastic dual dynamic programming for multistage stochastic optimization; uses subproblem solvers.
 - [Egret](https://github.com/grid-parity-exchange/Egret): Python/Pyomo power-system modeling framework with unit commitment formulations. Uses external solvers; the open-source-only unit commitment tests mostly cover LP relaxations. `BSD-3-Clause`.
 - [GOC3Benchmark.jl](https://github.com/lanl-ansi/GOC3Benchmark.jl): Julia reference implementation for ARPA-E GO Challenge 3 AC unit commitment. Separates commitment, AC optimal power flow, and reserve allocation. The CLI defaults to Gurobi for commitment and documents a HiGHS option. `BSD-3-Clause`.
+- [GTOpt](https://github.com/gtopt-community/gtopt): C++ power-system optimization framework for capacity expansion, unit commitment, dispatch, and hydrothermal SDDP. Uses solver plugins such as HiGHS and CBC/CLP. A [Claude Opus 5.5-coauthored change](https://github.com/gtopt-community/gtopt/commit/9504ef7ff17ca95696e879487221e8fb9a38c38e) adds opt-in battery reserve constraints for power headroom and energy sufficiency. [Core licensing](https://github.com/gtopt-community/gtopt/blob/v1.3.0/LICENSING.md): `AGPL-3.0-or-later` with a solver-plugin exception, or commercial.
 - [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl): Modeling and algorithm framework for unit commitment and SCUC, with multiple optional optimization backends. Includes an independent solution validator; [v0.4.3](https://github.com/ANL-CEEESA/UnitCommitment.jl/releases/tag/v0.4.3) fixes scenario-level load curtailment in the demand-balance check.
 
 ### Cutting Stock and Packing

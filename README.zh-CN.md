@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **206 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **207 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -237,6 +237,7 @@
 - [SDDP.jl](https://github.com/odow/SDDP.jl)：多阶段随机优化的随机对偶动态规划框架；依赖子问题后端。
 - [Egret](https://github.com/grid-parity-exchange/Egret)：基于 Python/Pyomo 的电网优化建模框架，包括机组组合模型，调用外部求解器。仅使用开源求解器时，机组组合测试主要覆盖 LP 松弛。 `BSD-3-Clause`。
 - [GOC3Benchmark.jl](https://github.com/lanl-ansi/GOC3Benchmark.jl)：ARPA-E GO Challenge 3 交流机组组合的 Julia 参考实现，分阶段处理机组组合、交流最优潮流和备用分配。命令行的机组组合阶段默认用 Gurobi，也提供 HiGHS 选项。 `BSD-3-Clause`。
+- [GTOpt](https://github.com/gtopt-community/gtopt)：C++ 电力系统优化框架，支持容量扩展、机组组合、调度和水火电 SDDP，调用 HiGHS、CBC/CLP 等求解器插件。[Claude Opus 5.5 联署的提交](https://github.com/gtopt-community/gtopt/commit/9504ef7ff17ca95696e879487221e8fb9a38c38e) 为储能备用加入可选的功率裕度和能量充足性约束。[核心许可](https://github.com/gtopt-community/gtopt/blob/v1.3.0/LICENSING.md)：`AGPL-3.0-or-later`（附求解器插件例外），也提供商业许可。
 - [UnitCommitment.jl](https://github.com/ANL-CEEESA/UnitCommitment.jl)：机组组合与 SCUC 建模及算法框架，支持对接不同优化求解器。内置独立的解验证器；[v0.4.3](https://github.com/ANL-CEEESA/UnitCommitment.jl/releases/tag/v0.4.3) 修复了供需平衡检查漏计场景级负荷削减的问题。
 
 ### 下料与装箱
