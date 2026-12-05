@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **203 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **206 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -45,6 +45,8 @@
 - [GCG](https://github.com/scipopt/gcg)：基于 SCIP 的通用分解和列生成框架，支持求解结构化 MIP。
 - [GLPK](https://www.gnu.org/software/glpk/)：GNU 的 LP/MIP 工具包，含单纯形、内点与分支切割。
 - [HiGHS](https://github.com/ERGO-Code/HiGHS)：稀疏 LP、MILP 与连续凸 QP；适合需要同一个求解器覆盖这些模型的项目。
+- [QSopt_ex](https://github.com/sharpbracket/qsopt-ex)：精确有理数单纯形 LP 求解器，提供 C 接口和读取 LP/MPS 的命令行工具。此分支采用 `GPL-3.0-or-later`。
+- [Delpi](https://github.com/TendTo/delpi)：有理数 LP 框架，可对用户设定的目标值间隙给出证明，构建时可选修改版 QSopt_ex 或 SoPlex。框架采用 `Apache-2.0`；修改版 QSopt_ex 后端另有 GPL 许可。
 - [lp_solve](https://lpsolve.sourceforge.net/5.5/)：经典 LP 和整数规划求解器，提供 C API 与命令行。
 - [PaPILO](https://github.com/scipopt/papilo)：并行整数规划预处理器，帮助缩减 MIP；不是独立求解后端。
 - [SCIP](https://github.com/scipopt/scip)：可扩展的约束整数规划框架，支持 MIP 与混合整数非线性规划。
@@ -321,6 +323,7 @@
 #### 数值线性代数：优化内核的组成部分
 
 - [FERAL](https://github.com/jkitchin/feral)：Rust 稀疏对称不定直接线性求解器，供内点法等使用；Claude 联署提交涉及求解器组装。 `MIT`. [开发证据](https://github.com/jkitchin/feral/commit/0d29668ff3054e7181c94ec483e4a8574faef516)
+- [ruvnet/sublinear-time-solver](https://github.com/ruvnet/sublinear-time-solver)：Rust/WASM 稀疏线性方程组工具。署名 `claude-flow` 的联署提交将 Rust 的 Neumann 路径改为稀疏 Jacobi 迭代，并报告实际残差。该路径的计算量随迭代次数与非零元数的乘积增长，项目名称不代表通用时间复杂度保证。 `MIT`。 [实现提交](https://github.com/ruvnet/sublinear-time-solver/commit/500998b06277d185d5870f03cd39df91e20446df)
 
 #### SMT 可满足性求解器
 

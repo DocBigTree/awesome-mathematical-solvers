@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **203 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **206 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -45,6 +45,8 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [GCG](https://github.com/scipopt/gcg): General-purpose decomposition and column-generation framework built on SCIP for structured MIPs.
 - [GLPK](https://www.gnu.org/software/glpk/): GNU LP and MIP toolkit with simplex, interior-point, and branch-and-cut methods.
 - [HiGHS](https://github.com/ERGO-Code/HiGHS): Solver for sparse LPs, MILPs, and continuous convex QPs.
+- [QSopt_ex](https://github.com/sharpbracket/qsopt-ex): Exact rational simplex LP solver with a C API and an LP/MPS command-line interface. This fork is `GPL-3.0-or-later`.
+- [Delpi](https://github.com/TendTo/delpi): Rational LP framework with a certified user-set objective gap, built with modified QSopt_ex or SoPlex. Framework code is `Apache-2.0`; the modified QSopt_ex backend is separately GPL-licensed.
 - [lp_solve](https://lpsolve.sourceforge.net/5.5/): Classic LP and integer programming solver with a C API and a command-line interface.
 - [PaPILO](https://github.com/scipopt/papilo): Parallel presolver for reducing MIPs; not a standalone solver backend.
 - [SCIP](https://github.com/scipopt/scip): Extensible constraint integer programming framework for MIP and mixed-integer nonlinear programming.
@@ -321,6 +323,7 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 #### Numerical linear algebra: components for optimization
 
 - [FERAL](https://github.com/jkitchin/feral): Rust sparse symmetric indefinite direct linear solver used by optimization methods such as interior-point algorithms. A Claude-co-authored commit changes solver assembly. `MIT`. [Development evidence](https://github.com/jkitchin/feral/commit/0d29668ff3054e7181c94ec483e4a8574faef516)
+- [ruvnet/sublinear-time-solver](https://github.com/ruvnet/sublinear-time-solver): Rust/WASM sparse linear-system toolkit. A commit co-authored by the `claude-flow` identity switches the Rust Neumann path to sparse Jacobi iterations and reports the actual residual. Work on that path scales with iterations × nonzeros; the project name is not a general runtime guarantee. `MIT`. [Implementation commit](https://github.com/ruvnet/sublinear-time-solver/commit/500998b06277d185d5870f03cd39df91e20446df)
 
 #### SMT feasibility solvers
 
