@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **203 solvers, tools, and AI research entries** plus **23 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **203 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -362,6 +362,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [SuiteSparse Matrix Collection](https://sparse.tamu.edu/): Real-world sparse matrices for benchmarking sparse algorithms and linear system solvers.
 - [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/): Instances for the traveling salesperson problem and related combinatorial problems.
 - [VIPR](https://github.com/scipopt/vipr): Checks MILP certificates in exact rational arithmetic; can be used with SCIP's exact mode.
+- [pb-catcher](https://github.com/leansolving/pb-catcher) (formerly PBLean): Lean 4 checker for elaborated VeriPB pseudo-Boolean certificates. Produces theorems about OPB inputs; native checking trusts the Lean compiler. `Apache-2.0`.
 
 <a name="scope"></a>
 ## Scope and Maintenance

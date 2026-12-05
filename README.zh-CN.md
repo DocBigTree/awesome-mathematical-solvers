@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **203 项求解器、工具和 AI 研究项目**，以及 **23 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **203 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -362,6 +362,7 @@
 - [SuiteSparse Matrix Collection](https://sparse.tamu.edu/)：真实稀疏矩阵集合，用于稀疏算法和线性系统基准。
 - [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/)：旅行商与相关组合问题实例。
 - [VIPR](https://github.com/scipopt/vipr)：用有理数精确算术检查 MILP 证书；与 SCIP 的精确模式配合。
+- [pb-catcher](https://github.com/leansolving/pb-catcher)（原 PBLean）：在 Lean 4 中检查已展开的 VeriPB 伪布尔证书，并对 OPB 输入实例生成定理。原生校验以 Lean 编译器可信为前提。 `Apache-2.0`。
 
 <a name="scope"></a>
 ## 收录与维护
