@@ -352,7 +352,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB): 1D bin-packing and cutting-stock benchmarks, reference algorithms, and literature. The library declares `CC BY-NC-ND 4.0`; check the terms before redistributing data or using it commercially.
 - [MIPLIB](https://miplib.zib.de/): Mixed-integer programming benchmark instances with known solutions or bounds.
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas): Derived infeasible and unbounded models. Use the [continuous LP release](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0) for LP comparisons, or the [release restoring integrality](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1) for mixed-integer work. Data terms vary by instance.
-- [MIP Competition 2027 (MIPcc27)](https://github.com/mixedinteger/MIPcc27): Public sample MIPs and the official checker for small infeasible subsystems. The solution format supports integrality as an element and optional feasibility witnesses for checking irreducibility. `CC0 1.0`.
+- [MIP Competition 2027 (MIPcc27)](https://github.com/mixedinteger/MIPcc27): Public sample MIPs and the official checker for small infeasible subsystems. The solution format supports integrality as an element and optional feasibility witnesses for checking irreducibility. `CC0 1.0`. A [benchmark infrastructure commit](https://github.com/mixedinteger/MIPcc27/commit/13c111bfb9b515e524291e40b5405d4e419e11b3) co-authored by Claude Sonnet 5.5 keys cached runs to the instance hash and container image ID.
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html): Independent optimization software benchmarks; compare versions, preprocessing, and hardware before drawing conclusions.
 - [Netlib LP](https://netlib.org/lp/data/): Classic linear programming test collection.
 - [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html): Classic operations research instances for problems such as packing, scheduling, and set partitioning.
@@ -364,7 +364,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [SDPLIB](https://github.com/vsdp/SDPLIB): Classic test instances for semidefinite programming.
 - [SuiteSparse Matrix Collection](https://sparse.tamu.edu/): Real-world sparse matrices for benchmarking sparse algorithms and linear system solvers.
 - [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/): Instances for the traveling salesperson problem and related combinatorial problems.
-- [VIPR](https://github.com/scipopt/vipr): Checks MILP certificates in exact rational arithmetic; can be used with SCIP's exact mode.
+- [VIPR](https://github.com/scipopt/vipr): Checks MILP certificates in exact rational arithmetic; can be used with SCIP's exact mode. CakeML also provides [cake_vipr](https://github.com/CakeML/cakeml/tree/master/examples/vipr), a formally verified VIPR proof checker (`BSD-3-Clause`).
 - [pb-catcher](https://github.com/leansolving/pb-catcher) (formerly PBLean): Lean 4 checker for elaborated VeriPB pseudo-Boolean certificates. Produces theorems about OPB inputs; native checking trusts the Lean compiler. `Apache-2.0`.
 
 <a name="scope"></a>

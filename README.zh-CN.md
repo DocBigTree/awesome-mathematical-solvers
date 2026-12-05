@@ -352,7 +352,7 @@
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB)：一维装箱和下料的基准、参考算法与文献。库声明采用 `CC BY-NC-ND 4.0`，再分发或商用前请核对许可。
 - [MIPLIB](https://miplib.zib.de/)：用于比较 MIP 求解器的实例与已知解。
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas)：从 MIPLIB 2017 派生的不可行和无界模型。LP 对比用[连续版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0)，需要整数约束时用[恢复整数类型的版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1)。数据许可按实例核对。
-- [MIP Competition 2027（MIPcc27）](https://github.com/mixedinteger/MIPcc27)：公开 MIP 样例和小型不可行子系统的官方检查器。解格式支持将整数性作为独立元素，并可提供可行解见证来验证不可约性。 `CC0 1.0`。
+- [MIP Competition 2027（MIPcc27）](https://github.com/mixedinteger/MIPcc27)：公开 MIP 样例和小型不可行子系统的官方检查器。解格式支持将整数性作为独立元素，并可提供可行解见证来验证不可约性。 `CC0 1.0`。 一项 Claude Sonnet 5.5 联署的[评测工具提交](https://github.com/mixedinteger/MIPcc27/commit/13c111bfb9b515e524291e40b5405d4e419e11b3)按实例哈希和容器镜像 ID 校验缓存复用。
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html)：独立优化软件基准；比较前注意版本、预处理和硬件口径。
 - [Netlib LP](https://netlib.org/lp/data/)：经典 LP 测试集。
 - [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html)：包含装箱、排程、集合划分等经典运筹实例。
@@ -364,7 +364,7 @@
 - [SDPLIB](https://github.com/vsdp/SDPLIB)：半定规划经典基准实例集合。
 - [SuiteSparse Matrix Collection](https://sparse.tamu.edu/)：真实稀疏矩阵集合，用于稀疏算法和线性系统基准。
 - [TSPLIB](http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/)：旅行商与相关组合问题实例。
-- [VIPR](https://github.com/scipopt/vipr)：用有理数精确算术检查 MILP 证书；与 SCIP 的精确模式配合。
+- [VIPR](https://github.com/scipopt/vipr)：用有理数精确算术检查 MILP 证书；与 SCIP 的精确模式配合。 CakeML 的 [cake_vipr](https://github.com/CakeML/cakeml/tree/master/examples/vipr) 提供形式化验证的 VIPR 证书检查器（`BSD-3-Clause`）。
 - [pb-catcher](https://github.com/leansolving/pb-catcher)（原 PBLean）：在 Lean 4 中检查已展开的 VeriPB 伪布尔证书，并对 OPB 输入实例生成定理。原生校验以 Lean 编译器可信为前提。 `Apache-2.0`。
 
 <a name="scope"></a>
