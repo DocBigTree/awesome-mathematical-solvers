@@ -345,7 +345,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [CUTEst](https://github.com/ralna/CUTEst): Collection of continuous optimization problems with a common testing environment.
 - [DIMACS Challenges](https://dimacs.rutgers.edu/programs/implementation-challenges): Benchmark challenges and datasets for graph algorithms and combinatorial optimization.
 - [FLARE](https://github.com/henryrobbins/flare): Uses Lean to verify certain MILP reformulations; does not solve the models.
-- [FrontierOR](https://github.com/Minw913/FrontierOR): Benchmark for algorithm generation, with problem statements, instances, and feasibility checking. Some reference implementations or tasks may rely on commercial backends; data terms are separate.
+- [FrontierOR](https://github.com/Minw913/FrontierOR): Benchmark for algorithm generation, with problem statements, instances, and feasibility checking. Some reference implementations or tasks may rely on commercial backends. The [audited research dataset](https://huggingface.co/datasets/frontieror/FrontierOR/blob/main/LICENSE.md) declares CC BY 4.0; [separate competition terms](https://frontieror-challenge.com/terms) apply to contest portal materials.
 - [CFDLLMBench V2](https://github.com/NLR-Theseus/cfdllmbench): Public benchmark for CFD numerics, Python PDE solver generation with reference-error and grid-convergence checks, and workflows using existing OpenFOAM solvers. `BSD-3-Clause`.
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
 - [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
