@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **201 项求解器、工具和 AI 研究项目**，以及 **21 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **201 项求解器、工具和 AI 研究项目**，以及 **22 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -346,6 +346,7 @@
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB)：一维装箱和下料的基准、参考算法与文献。库声明采用 `CC BY-NC-ND 4.0`，再分发或商用前请核对许可。
 - [MIPLIB](https://miplib.zib.de/)：用于比较 MIP 求解器的实例与已知解。
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas)：从 MIPLIB 2017 派生的不可行和无界模型。LP 对比用[连续版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0)，需要整数约束时用[恢复整数类型的版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1)。数据许可按实例核对。
+- [MIP Competition 2027（MIPcc27）](https://github.com/mixedinteger/MIPcc27)：公开 MIP 样例和小型不可行子系统的官方检查器。解格式支持将整数性作为独立元素，并可提供可行解见证来验证不可约性。 `CC0 1.0`。
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html)：独立优化软件基准；比较前注意版本、预处理和硬件口径。
 - [Netlib LP](https://netlib.org/lp/data/)：经典 LP 测试集。
 - [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html)：包含装箱、排程、集合划分等经典运筹实例。

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **201 solvers, tools, and AI research entries** plus **21 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **201 solvers, tools, and AI research entries** plus **22 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -346,6 +346,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB): 1D bin-packing and cutting-stock benchmarks, reference algorithms, and literature. The library declares `CC BY-NC-ND 4.0`; check the terms before redistributing data or using it commercially.
 - [MIPLIB](https://miplib.zib.de/): Mixed-integer programming benchmark instances with known solutions or bounds.
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas): Derived infeasible and unbounded models. Use the [continuous LP release](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0) for LP comparisons, or the [release restoring integrality](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1) for mixed-integer work. Data terms vary by instance.
+- [MIP Competition 2027 (MIPcc27)](https://github.com/mixedinteger/MIPcc27): Public sample MIPs and the official checker for small infeasible subsystems. The solution format supports integrality as an element and optional feasibility witnesses for checking irreducibility. `CC0 1.0`.
 - [Mittelmann Benchmarks](https://plato.asu.edu/bench.html): Independent optimization software benchmarks; compare versions, preprocessing, and hardware before drawing conclusions.
 - [Netlib LP](https://netlib.org/lp/data/): Classic linear programming test collection.
 - [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/info.html): Classic operations research instances for problems such as packing, scheduling, and set partitioning.
