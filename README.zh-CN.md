@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **209 项求解器、工具和 AI 研究项目**，以及 **25 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **210 项求解器、工具和 AI 研究项目**，以及 **26 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -298,6 +298,7 @@
 
 #### LP / MIP 与约束求解器
 
+- [popso](https://github.com/gozwei/popso)：从零实现的 C++20 LP/MILP 与凸二次／锥优化求解器，提供 Python 接口。维护者披露广泛使用编程 Agent；[v0.15.2 核心求解器提交](https://github.com/gozwei/popso/commit/dd040968d749354e8654a8b2fb001da62e76abc0)署名 Claude Opus 5.5。[发布说明](https://github.com/gozwei/popso/releases/tag/v0.15.2)仍列有大数值量级模型的数值问题。 `Apache-2.0`。
 - [mipx](https://github.com/spoorendonk/mipx)：维护者在 README 中说明由 Claude Code 从零编写。C++ 分支切割 MIP 求解器，带 Python 接口；仍在开发中。 `MIT`. [开发证据](https://github.com/spoorendonk/mipx#mipx)
 - [Crestline](https://github.com/asross/crestline)：维护者说明主要由 Claude Opus 5.5 编程。它基于 HiGHS 移植到 Rust，并加入图结构大邻域搜索；不是从零独立实现。 `MIT`. [开发证据](https://github.com/asross/crestline#crestline)
 - [clp-mip-java](https://github.com/jacob-feldman/clp-mip-java)：作者说明用 OpenAI Codex 为 clp-java 增加 Java 分支定界，节点 LP 仍交给原生 COIN-OR CLP。 `MIT`. [开发证据](https://www.linkedin.com/pulse/how-llm-built-another-java-mip-solver-jacob-feldman-phd-0vcjc)
@@ -353,6 +354,7 @@
 - [CFDLLMBench V2](https://github.com/NLR-Theseus/cfdllmbench)：公开基准，分别评估 CFD 数值知识、Python PDE 求解器生成（与参考解对比并核验网格收敛）和使用现有 OpenFOAM 求解器的工作流。 `BSD-3-Clause`。
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/)：约束求解器比赛、实例和历史赛果。
 - [MINLPLib](https://www.minlplib.org/)：混合整数非线性规划实例库。
+- [CutNesting Benchmarks](https://github.com/technodweep/cutnesting-benchmarks/tree/v1.0.1)：版本化的一维和二维下料数据集；一维用例涵盖锯缝、有限库存和可复用余料。提供校验脚本及[单引擎一维参考结果](https://github.com/technodweep/cutnesting-benchmarks/blob/403f9c4eaea7757d2ba6106e917d4d7657675c72/results/1d/v1.0.1/README.md)。数据为 `CC BY 4.0`，代码为 `MIT`。
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB)：一维装箱和下料的基准、参考算法与文献。库声明采用 `CC BY-NC-ND 4.0`，再分发或商用前请核对许可。
 - [MIPLIB](https://miplib.zib.de/)：用于比较 MIP 求解器的实例与已知解。
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas)：从 MIPLIB 2017 派生的不可行和无界模型。LP 对比用[连续版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0)，需要整数约束时用[恢复整数类型的版本](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1)。数据许可按实例核对。

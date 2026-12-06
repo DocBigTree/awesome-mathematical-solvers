@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **209 solvers, tools, and AI research entries** plus **25 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **210 solvers, tools, and AI research entries** plus **26 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -298,6 +298,7 @@ Entries need an explicit maintainer disclosure, release note, or co-authored imp
 
 #### LP / MIP and constraint solvers
 
+- [popso](https://github.com/gozwei/popso): From-scratch C++20 LP/MILP and convex quadratic/conic solver with Python bindings. The maintainer reports extensive coding-agent use; the [v0.15.2 core solver commit](https://github.com/gozwei/popso/commit/dd040968d749354e8654a8b2fb001da62e76abc0) credits Claude Opus 5.5. The [release notes](https://github.com/gozwei/popso/releases/tag/v0.15.2) list remaining numerical issues on large-magnitude models. `Apache-2.0`.
 - [mipx](https://github.com/spoorendonk/mipx): The maintainer reports building this C++ branch-and-cut MIP solver from scratch with Claude Code. Python bindings are available; the project is still under development. `MIT`. [Development evidence](https://github.com/spoorendonk/mipx#mipx)
 - [Crestline](https://github.com/asross/crestline): The maintainer reports that Claude Opus 5.5 programmed this solver with limited guidance. It ports substantial parts of HiGHS to Rust and adds graph-based large-neighborhood search; it is not a clean-sheet implementation. `MIT`. [Development evidence](https://github.com/asross/crestline#crestline)
 - [clp-mip-java](https://github.com/jacob-feldman/clp-mip-java): The author reports using OpenAI Codex to add Java branch-and-bound to clp-java. Node LP relaxations still use native COIN-OR CLP. `MIT`. [Development evidence](https://www.linkedin.com/pulse/how-llm-built-another-java-mip-solver-jacob-feldman-phd-0vcjc)
@@ -353,6 +354,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [CFDLLMBench V2](https://github.com/NLR-Theseus/cfdllmbench): Public benchmark for CFD numerics, Python PDE solver generation with reference-error and grid-convergence checks, and workflows using existing OpenFOAM solvers. `BSD-3-Clause`.
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
 - [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
+- [CutNesting Benchmarks](https://github.com/technodweep/cutnesting-benchmarks/tree/v1.0.1): Versioned 1D and 2D cutting datasets, including 1D kerf, finite-stock, and reusable-offcut cases. Includes validation scripts and [single-engine 1D reference results](https://github.com/technodweep/cutnesting-benchmarks/blob/403f9c4eaea7757d2ba6106e917d4d7657675c72/results/1d/v1.0.1/README.md). `CC BY 4.0` data, `MIT` code.
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB): 1D bin-packing and cutting-stock benchmarks, reference algorithms, and literature. The library declares `CC BY-NC-ND 4.0`; check the terms before redistributing data or using it commercially.
 - [MIPLIB](https://miplib.zib.de/): Mixed-integer programming benchmark instances with known solutions or bounds.
 - [MIPLIB 2017 Infeas](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas): Derived infeasible and unbounded models. Use the [continuous LP release](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.0) for LP comparisons, or the [release restoring integrality](https://github.com/MIT-Lu-Lab/MIPLIB2017-Infeas/releases/tag/v1.1) for mixed-integer work. Data terms vary by instance.
