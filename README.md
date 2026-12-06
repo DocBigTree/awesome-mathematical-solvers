@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **207 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **208 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -257,6 +257,7 @@ A curated catalog of open-source mathematical optimization and numerical computi
 - [JuMP](https://github.com/jump-dev/JuMP.jl): Julia mathematical optimization modeling language that connects to solvers through MathOptInterface.
 - [Linopy](https://github.com/PyPSA/linopy): Builds LP, MIP, and related models with labeled multidimensional arrays.
 - [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl): Julia model and solver abstraction used by modeling layers such as JuMP.
+- [MIPLearn](https://github.com/ANL-CEEESA/MIPLearn): Learning-augmented MIP framework that uses solved instances to propose warm starts, variable assignments, and constraints for existing solvers. [Callback support](https://anl-ceeesa.github.io/MIPLearn/0.4/tutorials/cuts-gurobipy/) depends on the backend. [Modified BSD license](https://github.com/ANL-CEEESA/MIPLearn/blob/dev/LICENSE).
 - [MiniZinc Python](https://github.com/MiniZinc/minizinc-python): Python interface to the MiniZinc toolchain; it does not supply a solver engine.
 - [MiniZinc](https://github.com/MiniZinc/libminizinc): Constraint modeling compiler and toolchain that calls backends through interfaces such as FlatZinc.
 - [Optimization.jl](https://github.com/SciML/Optimization.jl): Unified Julia optimization interface, with algorithms provided by the selected backend.

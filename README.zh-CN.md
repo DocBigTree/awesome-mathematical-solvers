@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **207 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **208 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -257,6 +257,7 @@
 - [JuMP](https://github.com/jump-dev/JuMP.jl)：Julia 数学优化建模语言，通过 MathOptInterface 接入求解后端。
 - [Linopy](https://github.com/PyPSA/linopy)：使用带标签多维数组构造 LP、MIP 等模型。
 - [MathOptInterface.jl](https://github.com/jump-dev/MathOptInterface.jl)：Julia 的底层模型与求解器抽象，承接 JuMP 等建模层。
+- [MIPLearn](https://github.com/ANL-CEEESA/MIPLearn)：从已求解实例中学习热启动、变量赋值和约束建议的 MIP 框架，调用现有求解器。[回调支持](https://anl-ceeesa.github.io/MIPLearn/0.4/tutorials/cuts-gurobipy/)取决于后端。[修订版 BSD 许可](https://github.com/ANL-CEEESA/MIPLearn/blob/dev/LICENSE)。
 - [MiniZinc Python](https://github.com/MiniZinc/minizinc-python)：Python 访问 MiniZinc 工具链的接口；不自带求解引擎。
 - [MiniZinc](https://github.com/MiniZinc/libminizinc)：约束建模语言编译器和工具链，通过 FlatZinc 等接口调用后端。
 - [Optimization.jl](https://github.com/SciML/Optimization.jl)：Julia 优化统一接口，具体求解算法由所选后端决定。
