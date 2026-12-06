@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **208 项求解器、工具和 AI 研究项目**，以及 **24 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **209 项求解器、工具和 AI 研究项目**，以及 **25 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -242,6 +242,7 @@
 
 ### 下料与装箱
 
+- [ColumnGenerationSolver](https://github.com/fontanf/columngenerationsolver)：C++ 列生成与分支定价框架，可用 HiGHS 或 CLP 作为后端，提供以有界背包为定价子问题的下料示例，也是 [PackingSolver 的依赖](https://github.com/fontanf/packingsolver/blob/master/extern/CMakeLists.txt)。 `MIT`。
 - [PackingSolver](https://github.com/fontanf/packingsolver)：C++ 工具，支持一维下料和考虑余料的多规格装箱，以及二维直切、不规则形状和三维装箱。提供命令行与 Python 接口。 `MIT`。 [一维模型文档](https://fontanf.github.io/packingsolver/onedimensional.html)
 - [0xdoublesharp/bin-packing](https://github.com/0xdoublesharp/bin-packing)：Rust 下料与装箱库，提供 Node.js 和 WebAssembly 绑定。一维模型支持多种原料规格、库存上限、切缝损耗和修边。 `MIT`。 [v0.6.2 证书校验范围](https://github.com/0xdoublesharp/bin-packing/releases/tag/v0.6.2)
 - [Kerf](https://github.com/TxsharDev/Kerf)：一维下料应用，管理实物余料库存并记录方案来源。用 SciPy/HiGHS 求解候选列构成的整数主问题，提供可行性检查和贪心回退。覆盖模型允许超产。 `MIT`。
@@ -348,6 +349,7 @@
 - [DIMACS Challenges](https://dimacs.rutgers.edu/programs/implementation-challenges)：图与组合优化基准挑战及数据入口。
 - [FLARE](https://github.com/henryrobbins/flare)：以 Lean 验证部分 MILP 等价改写；不负责求解。
 - [FrontierOR](https://github.com/Minw913/FrontierOR)：算法生成评测基准，提供问题、实例和可行性检查机制；不是 AI 生成求解器。参考实现或部分任务可能依赖商业后端。[审计版研究数据集](https://huggingface.co/datasets/frontieror/FrontierOR/blob/main/LICENSE.md)声明采用 CC BY 4.0；竞赛平台材料适用[单独的竞赛条款](https://frontieror-challenge.com/terms)。
+- [DCP-Bench Open v0.3.0](https://github.com/DCP-Bench/DCP-Bench-Open/releases/tag/v0.3.0)：离散问题的自然语言建模基准，提供数据实例和参考模型。[DCP Rosetta](https://github.com/DCP-Bench/DCP-Rosetta/blob/main/evaluation/README.md#what-acceptance-means) 在给定预算内对照参考模型核验候选输出；通过不等于模型等价。 `Apache-2.0`。
 - [CFDLLMBench V2](https://github.com/NLR-Theseus/cfdllmbench)：公开基准，分别评估 CFD 数值知识、Python PDE 求解器生成（与参考解对比并核验网格收敛）和使用现有 OpenFOAM 求解器的工作流。 `BSD-3-Clause`。
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/)：约束求解器比赛、实例和历史赛果。
 - [MINLPLib](https://www.minlplib.org/)：混合整数非线性规划实例库。

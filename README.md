@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **208 solvers, tools, and AI research entries** plus **24 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **209 solvers, tools, and AI research entries** plus **25 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -242,6 +242,7 @@ A curated catalog of open-source mathematical optimization and numerical computi
 
 ### Cutting Stock and Packing
 
+- [ColumnGenerationSolver](https://github.com/fontanf/columngenerationsolver): C++ column-generation and branch-and-price framework with HiGHS or CLP backends and a bounded-knapsack pricing example for cutting stock. Used by [PackingSolver](https://github.com/fontanf/packingsolver/blob/master/extern/CMakeLists.txt). `MIT`.
 - [PackingSolver](https://github.com/fontanf/packingsolver): C++ toolkit for 1D stock cutting and variable-size packing with leftovers, as well as 2D guillotine, irregular and 3D packing. CLI and Python interfaces. `MIT`. [1D documentation](https://fontanf.github.io/packingsolver/onedimensional.html)
 - [0xdoublesharp/bin-packing](https://github.com/0xdoublesharp/bin-packing): Rust cutting-stock and packing library with Node.js and WebAssembly bindings. The 1D model includes multiple stock sizes, inventory caps, kerf and trim. `MIT`. [Certificate-checking scope in v0.6.2](https://github.com/0xdoublesharp/bin-packing/releases/tag/v0.6.2)
 - [Kerf](https://github.com/TxsharDev/Kerf): 1D cutting-stock application with physical remnant inventory and plan provenance. It solves an integer master over generated columns with SciPy/HiGHS, checks feasibility, and can fall back to a greedy plan. Its covering model permits overproduction. `MIT`.
@@ -348,6 +349,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [DIMACS Challenges](https://dimacs.rutgers.edu/programs/implementation-challenges): Benchmark challenges and datasets for graph algorithms and combinatorial optimization.
 - [FLARE](https://github.com/henryrobbins/flare): Uses Lean to verify certain MILP reformulations; does not solve the models.
 - [FrontierOR](https://github.com/Minw913/FrontierOR): Benchmark for algorithm generation, with problem statements, instances, and feasibility checking. Some reference implementations or tasks may rely on commercial backends. The [audited research dataset](https://huggingface.co/datasets/frontieror/FrontierOR/blob/main/LICENSE.md) declares CC BY 4.0; [separate competition terms](https://frontieror-challenge.com/terms) apply to contest portal materials.
+- [DCP-Bench Open v0.3.0](https://github.com/DCP-Bench/DCP-Bench-Open/releases/tag/v0.3.0): Natural-language discrete modeling benchmark with instances and reference models. [DCP Rosetta](https://github.com/DCP-Bench/DCP-Rosetta/blob/main/evaluation/README.md#what-acceptance-means) checks candidate outputs against reference models within a budget; passing does not establish model equivalence. `Apache-2.0`.
 - [CFDLLMBench V2](https://github.com/NLR-Theseus/cfdllmbench): Public benchmark for CFD numerics, Python PDE solver generation with reference-error and grid-convergence checks, and workflows using existing OpenFOAM solvers. `BSD-3-Clause`.
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
 - [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
