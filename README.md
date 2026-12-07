@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **210 solvers, tools, and AI research entries** plus **27 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
+A curated catalog of open-source mathematical optimization and numerical computing software, organized by problem type. The catalog includes **210 solvers, tools, and AI research entries** plus **28 benchmark and verification resources**. Modeling interfaces, numerical libraries, and domain-specific applications are marked separately.
 
 ## Contents
 
@@ -355,6 +355,7 @@ This section lists benchmarks and verification tools rather than solvers. Public
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/): Constraint solver competition with instances and historical results.
 - [MINLPLib](https://www.minlplib.org/): Benchmark library for mixed-integer nonlinear programming.
 - [Two-Stage Steel-Tube Cutting Stock (TSCSP)](https://github.com/Dao-IntegerProgramming/TSCSP/tree/36d91509e8f1bcef9ab3608ea674ec4864dedfd4): Flexible finished lengths in two-stage 1D cutting. The authors provide 1,280 instances, including 450 generated from steel-plant data, plus reported objectives and lower bounds. [Paper](https://doi.org/10.1016/j.ejor.2026.09.017). No data reuse license verified.
+- [Industrial Steel-Coil Slitting Benchmark](https://zenodo.org/records/10123916): 12 instances for steel-coil slitting on heterogeneous lines, with author reference assignments, served order weights, and reusable remnants. Dataset: `CC BY 4.0`.
 - [CutNesting Benchmarks](https://github.com/technodweep/cutnesting-benchmarks/tree/v1.0.1): Versioned 1D and 2D cutting datasets, including 1D kerf, finite-stock, and reusable-offcut cases. Includes validation scripts and [single-engine 1D reference results](https://github.com/technodweep/cutnesting-benchmarks/blob/403f9c4eaea7757d2ba6106e917d4d7657675c72/results/1d/v1.0.1/README.md). `CC BY 4.0` data, `MIT` code.
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB): 1D bin-packing and cutting-stock benchmarks, reference algorithms, and literature. The library declares `CC BY-NC-ND 4.0`; check the terms before redistributing data or using it commercially.
 - [MIPLIB](https://miplib.zib.de/): Mixed-integer programming benchmark instances with known solutions or bounds.

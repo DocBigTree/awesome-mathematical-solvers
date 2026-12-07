@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.md)
 
-按问题类型整理的开源数学优化与数值计算目录。目前收录 **210 项求解器、工具和 AI 研究项目**，以及 **27 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
+按问题类型整理的开源数学优化与数值计算目录。目前收录 **210 项求解器、工具和 AI 研究项目**，以及 **28 项基准和验证资源**。建模层、底层数值库和专用应用均单独标注。
 
 ## 目录
 
@@ -355,6 +355,7 @@
 - [MiniZinc Challenge](https://www.minizinc.org/challenge/)：约束求解器比赛、实例和历史赛果。
 - [MINLPLib](https://www.minlplib.org/)：混合整数非线性规划实例库。
 - [两阶段钢管下料基准（TSCSP）](https://github.com/Dao-IntegerProgramming/TSCSP/tree/36d91509e8f1bcef9ab3608ea674ec4864dedfd4)：成品长度可在区间内选择的两阶段一维下料。作者提供 1,280 个算例（其中 450 个基于钢厂数据生成），以及报告的目标值和下界。[论文](https://doi.org/10.1016/j.ejor.2026.09.017)。数据再利用许可未核实。
+- [工业钢卷分条基准](https://zenodo.org/records/10123916)：异构产线钢卷分条的 12 个算例，附作者提供的参考分配、订单交付重量和可用余料明细。数据许可：`CC BY 4.0`。
 - [CutNesting Benchmarks](https://github.com/technodweep/cutnesting-benchmarks/tree/v1.0.1)：版本化的一维和二维下料数据集；一维用例涵盖锯缝、有限库存和可复用余料。提供校验脚本及[单引擎一维参考结果](https://github.com/technodweep/cutnesting-benchmarks/blob/403f9c4eaea7757d2ba6106e917d4d7657675c72/results/1d/v1.0.1/README.md)。数据为 `CC BY 4.0`，代码为 `MIT`。
 - [BPPLIB](https://github.com/mdelorme2/BPPLIB)：一维装箱和下料的基准、参考算法与文献。库声明采用 `CC BY-NC-ND 4.0`，再分发或商用前请核对许可。
 - [MIPLIB](https://miplib.zib.de/)：用于比较 MIP 求解器的实例与已知解。
